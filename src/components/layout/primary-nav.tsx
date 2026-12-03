@@ -54,9 +54,13 @@ export function PrimaryNav() {
     setTickX(item.offsetLeft + item.offsetWidth / 2 - 12)
   }
 
-  useEffect(() => {
+  // A new page closes the drawer. Adjusted during render, not in an effect, so the
+  // drawer never paints open on the new page first.
+  const [drawerPath, setDrawerPath] = useState(pathname)
+  if (drawerPath !== pathname) {
+    setDrawerPath(pathname)
     setOpenHref(null)
-  }, [pathname])
+  }
 
   useEffect(() => {
     document.documentElement.classList.toggle('nav-drawer-open', openHref !== null)
@@ -98,8 +102,7 @@ export function PrimaryNav() {
         />
         {primaryNav.map((section, index) => {
           const isOpen = section.href === openHref
-          const isCurrent =
-            pathname === section.href || pathname.startsWith(`${section.href}/`)
+          const isCurrent = pathname === section.href || pathname.startsWith(`${section.href}/`)
 
           return (
             <li
@@ -170,8 +173,7 @@ export function PrimaryNav() {
                       <NavDrawerLink
                         current={
                           pathname === link.href ||
-                          (link.href !== openSection.href &&
-                            pathname.startsWith(`${link.href}/`))
+                          (link.href !== openSection.href && pathname.startsWith(`${link.href}/`))
                         }
                         key={`${link.href}-${link.label}`}
                         link={link}
@@ -240,7 +242,7 @@ function NavDrawerLink({ link, current }: { link: NavLinkItem; current: boolean 
             </span>
           ) : null}
           <Icon
-            className="self-center text-body text-paper opacity-0 transition-[opacity,transform] duration-[var(--dur-quick)] ease-out -translate-x-1 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"
+            className="-translate-x-1 self-center text-body text-paper opacity-0 transition-[opacity,transform] duration-[var(--dur-quick)] ease-out group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"
             name={link.external ? 'arrow-up-right' : 'arrow-right'}
           />
         </span>

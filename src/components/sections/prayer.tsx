@@ -35,10 +35,7 @@ export function Prayer({ content }: PrayerProps) {
           <Eyebrow className="text-dawn-soft" index="08">
             Prayer
           </Eyebrow>
-          <h2
-            className="mt-8 font-display text-display-2 text-paper-on-dusk"
-            id="prayer-title"
-          >
+          <h2 className="mt-8 font-display text-display-2 text-paper-on-dusk" id="prayer-title">
             {content.headline}
           </h2>
 

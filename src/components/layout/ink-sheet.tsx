@@ -58,7 +58,12 @@ export function InkSheet({ times, givingUrl }: { times: ServiceTime[]; givingUrl
   const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`)
 
   const open = () => {
-    setActive(Math.max(0, primaryNav.findIndex((item) => isCurrent(item.href))))
+    setActive(
+      Math.max(
+        0,
+        primaryNav.findIndex((item) => isCurrent(item.href)),
+      ),
+    )
     dialogRef.current?.showModal()
   }
   const close = () => dialogRef.current?.close()

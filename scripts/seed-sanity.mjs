@@ -361,10 +361,7 @@ const assetId = await uploadChurchPhoto()
 const hero = churchPhoto(assetId, photoAlt)
 const londonPortraitId = await uploadNamedPhoto('pastor-portrait-London-2.webp')
 const berryPortraitId = await uploadNamedPhoto('pastor-portrait-Berry-2.webp')
-const speakerPortraitId = await uploadNamedPhoto(
-  'speaker-portrait.webp',
-  'public/images/sabbath',
-)
+const speakerPortraitId = await uploadNamedPhoto('speaker-portrait.webp', 'public/images/sabbath')
 
 const documents = [
   {

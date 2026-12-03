@@ -1,7 +1,7 @@
 'use client'
 
 import dynamic from 'next/dynamic'
-import { useEffect, useState } from 'react'
+import { useSyncExternalStore } from 'react'
 
 import config from '../../../../sanity.config'
 
@@ -30,12 +30,16 @@ const SanityStudio = dynamic(() => import('sanity').then((mod) => mod.Studio), {
   loading: () => <StudioLoading />,
 })
 
-export function Studio() {
-  const [mounted, setMounted] = useState(false)
+const subscribeNever = () => () => {}
 
-  useEffect(() => {
-    setMounted(true)
-  }, [])
+export function Studio() {
+  // False on the server and during hydration, true on the client: the Studio only
+  // ever renders in the browser, without a mount effect.
+  const mounted = useSyncExternalStore(
+    subscribeNever,
+    () => true,
+    () => false,
+  )
 
   if (!mounted) return <StudioLoading />
 

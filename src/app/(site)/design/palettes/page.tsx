@@ -38,8 +38,8 @@ export default function PaletteOptionsPage() {
             <Eyebrow>Internal preview</Eyebrow>
             <h1 className="mt-6 text-display-2">Two ways toward joy</h1>
             <p className="mt-6 max-w-measure-lead font-sans text-body-lg text-ink-soft">
-              Nothing on the public pages has changed. Hover the submenu rows and the
-              buttons. Pick the temperature that feels like Saturday morning.
+              Nothing on the public pages has changed. Hover the submenu rows and the buttons. Pick
+              the temperature that feels like Saturday morning.
             </p>
           </header>
         </Container>
@@ -86,8 +86,8 @@ export default function PaletteOptionsPage() {
                 <p className="joy-date">Saturday, August 29</p>
                 <h2 className="joy-title">The Long Way Home</h2>
                 <p className="joy-quote">
-                  The son who left assumed there was a version of himself his father could no
-                  longer welcome. He was wrong about that.
+                  The son who left assumed there was a version of himself his father could no longer
+                  welcome. He was wrong about that.
                 </p>
                 <p className="joy-ref">Luke 15:11-32 · NKJV</p>
               </div>

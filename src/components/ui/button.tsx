@@ -81,7 +81,9 @@ export function Button({ children, variant = 'primary', className, icon, ...rest
   const isTertiary = variant === 'tertiary'
   const external = 'href' in rest && rest.href !== undefined && rest.external === true
   const iconName =
-    icon === false ? null : (icon ?? (external ? 'arrow-up-right' : isTertiary ? 'arrow-right' : null))
+    icon === false
+      ? null
+      : (icon ?? (external ? 'arrow-up-right' : isTertiary ? 'arrow-right' : null))
 
   const classes = cn(baseClasses, !isTertiary && pillClasses, variantClasses[variant], className)
 

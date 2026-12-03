@@ -134,12 +134,12 @@ export function MinistrySwitcher({ ministries }: MinistrySwitcherProps) {
 function MinistryCopy({ ministry }: { ministry: Ministry }) {
   return (
     <>
-      <p className="max-w-measure font-sans text-body-sm text-ink-soft">{ministry.shortDescription}</p>
+      <p className="max-w-measure font-sans text-body-sm text-ink-soft">
+        {ministry.shortDescription}
+      </p>
       <p className="mt-3 font-sans text-body-sm text-ink-muted">
         {ministry.ageRange}
-        {ministry.ageRange && ministry.meetingSchedule ? (
-          <span aria-hidden="true"> · </span>
-        ) : null}
+        {ministry.ageRange && ministry.meetingSchedule ? <span aria-hidden="true"> · </span> : null}
         {ministry.meetingSchedule}
       </p>
     </>

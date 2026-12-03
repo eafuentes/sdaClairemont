@@ -28,10 +28,9 @@ export function BrandStatement({ children, gradient = 'horizon' }: BrandStatemen
 export function ChurchStatement() {
   return (
     <BrandStatement>
-      Clairemont is a Seventh-day Adventist church on Hathaway Street. We gather on Saturday
-      because that is the Sabbath. What we preach is meant to be{' '}
-      <strong>fresh, real, and powerful</strong> — and the <strong>Great Commission</strong> is why
-      the doors stay open.
+      Clairemont is a Seventh-day Adventist church on Hathaway Street. We gather on Saturday because
+      that is the Sabbath. What we preach is meant to be <strong>fresh, real, and powerful</strong>{' '}
+      — and the <strong>Great Commission</strong> is why the doors stay open.
     </BrandStatement>
   )
 }

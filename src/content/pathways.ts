@@ -3,8 +3,7 @@ import type { BrandGradient } from '@/styles/palette'
 import type { ContentImage } from '@/types/content'
 
 export type PathwayTileSurface =
-  | { kind: 'photo'; image: ContentImage }
-  | { kind: 'gradient'; name: BrandGradient }
+  { kind: 'photo'; image: ContentImage } | { kind: 'gradient'; name: BrandGradient }
 
 export interface PathwayTile {
   href: string

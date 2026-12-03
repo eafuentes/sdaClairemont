@@ -29,7 +29,11 @@ export function ThisSabbath({ program, settings }: ThisSabbathProps) {
   const scripture = program.scripture[0]
 
   return (
-    <section aria-labelledby="sabbath-title" className="bg-paper-bloom py-section md:py-section-lg" id="this-sabbath">
+    <section
+      aria-labelledby="sabbath-title"
+      className="bg-paper-bloom py-section md:py-section-lg"
+      id="this-sabbath"
+    >
       <Container>
         <Reveal>
           <Eyebrow index="02">This Sabbath</Eyebrow>

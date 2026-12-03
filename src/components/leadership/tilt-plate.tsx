@@ -105,7 +105,13 @@ export function TiltPlate({
   if (prefersReducedMotion) {
     return (
       <div className={cn('relative overflow-hidden bg-paper-deep', className)}>
-        <Image alt={image.alt} className="object-cover object-top" fill sizes="50vw" src={image.src} />
+        <Image
+          alt={image.alt}
+          className="object-cover object-top"
+          fill
+          sizes="50vw"
+          src={image.src}
+        />
       </div>
     )
   }

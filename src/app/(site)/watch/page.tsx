@@ -103,7 +103,9 @@ export default async function WatchPage() {
             </p>
           )}
           <aside className="mt-16 max-w-measure border-t border-rule pt-10">
-            <h2 className="font-display text-heading-3 text-ink">If a message left you in Daniel</h2>
+            <h2 className="font-display text-heading-3 text-ink">
+              If a message left you in Daniel
+            </h2>
             <p className="mt-4 font-sans text-body-sm text-ink-soft">
               The dates are drawn to scale, from a Persian king&rsquo;s decree to 1844.
             </p>

@@ -58,7 +58,7 @@ export function EventRow({ event, headingLevel = 'h3' }: EventRowProps) {
           <span className="font-sans text-eyebrow text-dawn uppercase">{event.ministryName}</span>
         ) : null}
         <Icon
-          className="hidden text-dawn opacity-0 transition-[opacity,transform] duration-[var(--dur-quick)] ease-out -translate-x-1 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 sm:inline-block"
+          className="hidden -translate-x-1 text-dawn opacity-0 transition-[opacity,transform] duration-[var(--dur-quick)] ease-out group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 sm:inline-block"
           name="arrow-right"
         />
       </span>

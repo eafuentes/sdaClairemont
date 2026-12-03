@@ -1,6 +1,12 @@
 import { addDays, getUpcomingSabbath, subtractWeeks } from '@/lib/sabbath'
 import { flagshipPhotos } from '@/content/flagship'
-import type { ChurchEvent, ContentImage, HomePageContent, Ministry, SabbathProgram } from '@/types/content'
+import type {
+  ChurchEvent,
+  ContentImage,
+  HomePageContent,
+  Ministry,
+  SabbathProgram,
+} from '@/types/content'
 
 /**
  * Phase 1 fixtures for the homepage.
@@ -191,7 +197,8 @@ export const homePage: HomePageContent = {
         },
       },
       {
-        description: 'An open Bible held during the service, photographed over the reader’s shoulder.',
+        description:
+          'An open Bible held during the service, photographed over the reader’s shoulder.',
         caption: 'During the service.',
         image: {
           src: '/images/life/open-bible.webp',
@@ -223,8 +230,7 @@ export const homePage: HomePageContent = {
 
   story: {
     plate: {
-      description:
-        'The sanctuary during worship, photographed from the pews toward the platform.',
+      description: 'The sanctuary during worship, photographed from the pews toward the platform.',
       image: {
         src: '/images/life/sanctuary-service.webp',
         alt: 'Pastor London L. Lee preaching from the platform in the Clairemont sanctuary, the congregation in the pews in the foreground.',
@@ -330,8 +336,7 @@ export const homePage: HomePageContent = {
     ],
     parking: 'Free parking in the lot off Hathaway Street, with additional street parking.',
     entrance: {
-      description:
-        'The congregation seated in the pews during worship, photographed from behind.',
+      description: 'The congregation seated in the pews during worship, photographed from behind.',
       image: {
         src: '/images/life/congregation.webp',
         alt: 'The Clairemont congregation seated in the pews during the service, photographed from behind.',

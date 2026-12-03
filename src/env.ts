@@ -30,7 +30,10 @@ const DEV_SITE_URL = 'http://localhost:3000'
 function asOrigin(value: string | undefined): string | undefined {
   if (typeof value !== 'string') return undefined
 
-  const trimmed = value.trim().replace(/^["']|["']$/g, '').replace(/\/$/, '')
+  const trimmed = value
+    .trim()
+    .replace(/^["']|["']$/g, '')
+    .replace(/\/$/, '')
   if (!trimmed) return undefined
   if (/^https?:\/\//i.test(trimmed)) return trimmed
 

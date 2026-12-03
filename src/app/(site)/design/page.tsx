@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 
 import type { Metadata } from 'next'
+import Link from 'next/link'
 
 import { Container } from '@/components/layout/container'
 import { Button } from '@/components/ui/button'
@@ -135,16 +136,15 @@ export default function DesignSystemPage() {
           </p>
           <p className="mt-4 font-sans text-body-sm text-ink-soft">
             Two living palette options are on{' '}
-            <a className="underline decoration-dawn underline-offset-4" href="/design/palettes">
+            <Link className="underline decoration-dawn underline-offset-4" href="/design/palettes">
               /design/palettes
-            </a>
+            </Link>
             . They do not change this page.
           </p>
           <p className="mt-4 max-w-measure font-sans text-body-sm text-ink-soft">
             Hex lives only in <code>src/styles/palette.css</code>. Semantic names stay (
-            <code>paper</code>, <code>ink</code>, <code>dawn</code>, <code>dusk</code>) so a
-            rebrand is a file change, not a rewrite. Gradients are named utilities that read those
-            tokens.
+            <code>paper</code>, <code>ink</code>, <code>dawn</code>, <code>dusk</code>) so a rebrand
+            is a file change, not a rewrite. Gradients are named utilities that read those tokens.
           </p>
         </header>
 
@@ -298,18 +298,14 @@ export default function DesignSystemPage() {
           <div className="flex flex-wrap items-end gap-8">
             <div>
               <div className="h-20 w-20 rounded-xs bg-ink" />
-              <p className="mt-2 font-sans text-body-sm text-ink-soft">
-                rounded-xs · 2px · marks
-              </p>
+              <p className="mt-2 font-sans text-body-sm text-ink-soft">rounded-xs · 2px · marks</p>
             </div>
             <div>
               <div className="h-20 w-20 rounded-sm bg-ink" />
-              <p className="mt-2 font-sans text-body-sm text-ink-soft">
-                rounded-sm · 4px · insets
-              </p>
+              <p className="mt-2 font-sans text-body-sm text-ink-soft">rounded-sm · 4px · insets</p>
             </div>
             <div>
-              <div className="bg-grad-cta h-12 w-36 rounded-full" />
+              <div className="h-12 w-36 rounded-full bg-grad-cta" />
               <p className="mt-2 font-sans text-body-sm text-ink-soft">
                 rounded-full · pills · buttons
               </p>

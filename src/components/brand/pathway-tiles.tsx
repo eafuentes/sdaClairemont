@@ -84,7 +84,7 @@ export function PathwayTiles({ tiles, label, density = 'chapter' }: PathwayTiles
                   <>
                     <Image
                       alt=""
-                      className="object-cover grayscale contrast-[0.85] brightness-[1.15]"
+                      className="object-cover brightness-[1.15] contrast-[0.85] grayscale"
                       fill
                       sizes="(min-width: 768px) 33vw, 100vw"
                       src={tile.surface.image.src}

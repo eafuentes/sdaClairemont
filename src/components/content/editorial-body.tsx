@@ -26,7 +26,10 @@ export function EditorialBody({ blocks }: EditorialBodyProps) {
             )
           case 'heading':
             return block.level === 2 ? (
-              <h2 key={block.key} className="max-w-measure-lead font-display text-heading-1 text-ink">
+              <h2
+                key={block.key}
+                className="max-w-measure-lead font-display text-heading-1 text-ink"
+              >
                 {block.text}
               </h2>
             ) : (

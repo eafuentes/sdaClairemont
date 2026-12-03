@@ -22,7 +22,11 @@ export function Ministries({ ministries }: MinistriesProps) {
   const ordered = [...ministries].sort((first, second) => first.order - second.order)
 
   return (
-    <section aria-labelledby="ministries-title" className="bg-paper-bloom py-section" id="ministries">
+    <section
+      aria-labelledby="ministries-title"
+      className="bg-paper-bloom py-section"
+      id="ministries"
+    >
       <Container>
         <Reveal>
           <Eyebrow index="04">Ministries</Eyebrow>
