@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 
 import { AboutContinue } from '@/components/about/about-continue'
 import { AboutSubnav } from '@/components/about/about-subnav'
+import { AboutValues } from '@/components/about/about-values'
 import { EditorialPageView } from '@/components/content/editorial-page-view'
 import { pageMetadata } from '@/lib/page-metadata'
 import { getPageBySlug } from '@/sanity/lib/load'
@@ -22,6 +23,7 @@ export default async function AboutPage() {
     <>
       <AboutSubnav />
       <EditorialPageView eyebrow={EYEBROW} page={page}>
+        <AboutValues />
         <AboutContinue />
       </EditorialPageView>
     </>

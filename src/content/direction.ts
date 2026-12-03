@@ -11,6 +11,7 @@
  * `daylight` is Current with its arrival in daylight: the photograph without the
  * dark scrims, the words on white beneath it. Current stays as the baseline.
  */
+/** Also listed in the design_votes CHECK (supabase/migrations): change both together. */
 export const HOME_DESIGNS = ['paper', 'ink', 'poster', 'harbor', 'current', 'daylight'] as const
 export type HomeDesign = (typeof HOME_DESIGNS)[number]
 
@@ -42,10 +43,12 @@ export const visionLine = 'To make true disciples.'
 export const visionGloss =
   'A church where people move beyond simply attending to becoming committed followers of Jesus.'
 
+/** Names and short lines for the homepage; `detail` is the full line from the guide, for About and the values deck. */
 export const coreValues = [
   {
     name: 'Biblical truth',
     line: "We are shaped by and committed to God's Word.",
+    detail: 'Scripture guides our teaching, preaching, decisions, discipleship, and daily lives.',
     photo: {
       src: '/images/life/open-bible.webp',
       alt: 'A study Bible open to Romans, held in the pew during worship.',
@@ -55,6 +58,8 @@ export const coreValues = [
   {
     name: 'Authentic community',
     line: 'We intentionally build meaningful, Christ-centered relationships.',
+    detail:
+      'Relationships where people are known, supported, encouraged, and given a place to belong.',
     photo: {
       src: '/images/life/fellowship-kitchen.webp',
       alt: 'Clairemont members gathered around the fellowship kitchen island after the service.',
@@ -64,6 +69,8 @@ export const coreValues = [
   {
     name: 'Generational discipleship',
     line: 'We intentionally develop disciples across every generation.',
+    detail:
+      'Children, youth, young adults, adults, families, and new believers, equipped to follow Jesus and disciple others.',
     // Two pastors, two generations: the value, without a caption.
     photo: {
       src: '/images/pastor-website-assets/pastor-team.webp',

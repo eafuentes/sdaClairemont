@@ -185,7 +185,7 @@ export function ChurchScrollHero({ content, settings }: ChurchScrollHeroProps) {
           <div className="pb-14 md:pb-20">
             <m.div data-motion style={prefersReducedMotion ? undefined : { y: headlineY }}>
               <m.p
-                className="font-sans text-eyebrow text-dawn-glow uppercase"
+                className="font-sans text-eyebrow text-paper-on-dusk uppercase"
                 data-motion
                 {...entrance(HERO_CUE.eyebrow)}
               >

@@ -61,13 +61,6 @@ html[data-home-design='daylight'] .home-slot-current {
     justify-content: flex-start;
   }
 
-  .home-value-ink {
-    border: 2px solid var(--color-ink);
-    padding: 1.25rem;
-    background: var(--color-paper);
-    box-shadow: 4px 4px 0 var(--color-ink);
-  }
-
   .home-design-switch {
     position: fixed;
     z-index: 60;
@@ -1434,16 +1427,455 @@ html[data-home-design='daylight'] {
  * words, so red (or coral) is the only colour on the page. Pointing at a picture, or
  * tabbing to it, brings its colour back: the people are still warm up close.
  */
-.home-poster :is(.sermon-frame, .home-message-photo, .home-mission-photo, .home-value-photo, .home-doors-photo) img {
+.home-poster
+  :is(
+    .sermon-frame,
+    .home-message-photo,
+    .home-mission-photo,
+    .home-value-photo,
+    .home-doors-photo,
+    .values-sheet-photo
+  )
+  img {
   filter: grayscale(1) contrast(1.05);
 }
 
-.home-poster :is(.sermon-frame, .home-message-photo, .home-mission-photo, .home-value-photo, .home-doors-photo):is(:hover, :focus-within) img {
+.home-poster
+  :is(
+    .sermon-frame,
+    .home-message-photo,
+    .home-mission-photo,
+    .home-value-photo,
+    .home-doors-photo,
+    .values-sheet-photo
+  ):is(:hover, :focus-within)
+  img {
   filter: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .home-poster :is(.sermon-frame, .home-message-photo, .home-mission-photo, .home-value-photo, .home-doors-photo) img {
+  .home-poster
+    :is(
+      .sermon-frame,
+      .home-message-photo,
+      .home-mission-photo,
+      .home-value-photo,
+      .home-doors-photo,
+      .values-sheet-photo
+    )
+    img {
     transition: filter 400ms ease-out;
   }
+}
+
+/*
+ * The core values as paper (Ink & Brush, Poster, Harbor).
+ *
+ * Phone: the shared swipe deck (immersive.css), with a body line and a note added
+ * for the values. Desktop: one large sheet per value, stacking as you scroll.
+ */
+.swipe-card-body {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.swipe-card-note {
+  margin-bottom: 0.35rem;
+  font-family: var(--font-serif);
+  font-size: var(--text-body-sm);
+  font-style: italic;
+  line-height: 1.45;
+  color: rgb(255 255 255 / 0.82);
+}
+
+/* Values carry more words than a pathway, so the shade climbs higher. */
+.values-swipe .swipe-card-scrim {
+  background: linear-gradient(
+    to top,
+    rgb(10 10 10 / 0.92),
+    rgb(10 10 10 / 0.75) 45%,
+    rgb(10 10 10 / 0.05) 80%
+  );
+}
+
+.values-swipe .swipe-card-title {
+  font-size: clamp(1.9rem, 9vw, 2.6rem);
+}
+
+/* Poster keeps every photograph black and white, the top card included. */
+.home-poster .values-swipe .swipe-card.is-top .swipe-card-photo {
+  filter: grayscale(1) contrast(1.1);
+}
+
+/* The cards behind rise above the top one: leave them room under the heading. */
+.values-swipe .swipe-deck-stage {
+  margin-top: 3.5rem;
+}
+
+.values-sheets,
+.values-sheets-more {
+  display: none;
+}
+
+/*
+ * Desktop: the values as a stack of large sheets that turn as you scroll. Each sheet
+ * sticks under the header; the next slides up over it, leaving the edge of the one
+ * before showing above, the way the phone's cards stack. CSS only (position: sticky).
+ */
+@media (min-width: 1024px) {
+  .values-swipe {
+    display: none;
+  }
+
+  /* The chapter's face clips on phones; a sticky stack needs it not to. */
+  .home-chapter-values .stack-card-face {
+    overflow: visible;
+  }
+
+  .values-sheets {
+    display: block;
+    margin-top: 3.5rem;
+  }
+
+  .values-sheet {
+    --peek: 1.1rem;
+    position: sticky;
+    /* Below the 5rem header, each sheet a little lower so the ones beneath show. */
+    top: calc(6.5rem + var(--i, 0) * var(--peek));
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    min-height: min(34rem, calc(100svh - 11rem));
+    margin-bottom: 3rem;
+    border: 2px solid var(--color-ink);
+    background: var(--color-paper);
+    box-shadow: 8px 8px 0 var(--color-ink);
+    transform: rotate(var(--tilt, 0deg));
+  }
+
+  .values-sheet:last-child {
+    margin-bottom: 0;
+  }
+
+  .values-sheet:nth-child(1) {
+    --i: 0;
+    --tilt: -0.5deg;
+  }
+
+  .values-sheet:nth-child(2) {
+    --i: 1;
+    --tilt: 0.4deg;
+  }
+
+  .values-sheet:nth-child(3) {
+    --i: 2;
+    --tilt: -0.25deg;
+  }
+
+  /* The photograph alternates sides, so each sheet turns a new face. */
+  .values-sheet:nth-child(even) .values-sheet-photo {
+    order: 2;
+    border-right: 0;
+    border-left: 2px solid var(--color-ink);
+  }
+
+  .values-sheet-photo {
+    position: relative;
+    overflow: hidden;
+    border-right: 2px solid var(--color-ink);
+    background: var(--color-paper-deep);
+  }
+
+  .values-sheet-words {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(2rem, 4vw, 3.75rem);
+  }
+
+  .values-sheet-index {
+    font-family: var(--font-sans);
+    font-size: var(--text-eyebrow);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--color-dawn);
+  }
+
+  .values-sheet-index span {
+    color: var(--color-ink-muted);
+  }
+
+  .values-sheet-name {
+    margin-top: 0.9rem;
+    font-family: var(--font-display);
+    font-size: clamp(2.75rem, 4.6vw, 4.75rem);
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    text-wrap: balance;
+    color: var(--color-ink);
+  }
+
+  .values-sheet-line {
+    margin-top: 1.25rem;
+    font-family: var(--font-sans);
+    font-size: clamp(1.2rem, 1.4vw, 1.45rem);
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--color-ink);
+  }
+
+  .values-sheet-detail {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--color-dawn);
+    max-width: 34ch;
+    font-family: var(--font-serif);
+    font-size: clamp(1.1rem, 1.25vw, 1.3rem);
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--color-ink-soft);
+  }
+
+  .values-sheets-more {
+    display: inline-block;
+    margin-top: 2.75rem;
+    font-family: var(--font-sans);
+    font-size: var(--text-eyebrow);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--color-dawn);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+
+  .values-sheets-more:focus-visible {
+    outline: 2px solid var(--color-dawn);
+    outline-offset: 4px;
+  }
+}
+
+/*
+ * The review bar: the designs, then the vote. On a phone the designs scroll
+ * sideways in one row instead of wrapping over the page.
+ */
+.home-design-switch {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
+  width: max-content;
+}
+
+.home-design-options {
+  flex: 0 1 auto;
+  flex-wrap: nowrap !important;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.home-design-options::-webkit-scrollbar {
+  display: none;
+}
+
+.home-design-option {
+  flex: none;
+}
+
+.design-vote-trigger {
+  flex: none;
+  padding-inline: 1rem;
+  border: 2px solid var(--color-ink);
+  background: var(--color-dawn);
+  box-shadow: 3px 3px 0 var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-eyebrow);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  /* Paper on red; on Harbor that is navy on coral (6.5:1). */
+  color: var(--color-paper);
+  white-space: nowrap;
+}
+
+.design-vote-trigger:focus-visible,
+.design-vote-choice:has(input:focus-visible),
+.design-vote-cancel:focus-visible {
+  outline: 2px solid var(--color-dawn);
+  outline-offset: 3px;
+}
+
+.design-vote {
+  width: min(32rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 2px solid var(--color-ink);
+  background: var(--color-paper);
+  box-shadow: 8px 8px 0 var(--color-ink);
+  color: var(--color-ink);
+}
+
+.design-vote::backdrop {
+  background: rgb(0 0 0 / 0.45);
+}
+
+.design-vote-body {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem 1.5rem 1.4rem;
+}
+
+.design-vote-eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--text-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-dawn);
+}
+
+.design-vote-title {
+  margin-top: -0.5rem;
+  font-family: var(--font-display);
+  font-size: var(--text-heading-2);
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.design-vote-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.design-vote-choice {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.9rem;
+  padding: 0 0.85rem;
+  border: 2px solid var(--color-rule);
+  font-family: var(--font-sans);
+  font-size: var(--text-body-sm);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.design-vote-choice:has(input:checked) {
+  border-color: var(--color-ink);
+  box-shadow: 3px 3px 0 var(--color-ink);
+}
+
+.design-vote-choice input {
+  accent-color: var(--color-dawn);
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.design-vote-field {
+  display: grid;
+  gap: 0.35rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-body-sm);
+  color: var(--color-ink-soft);
+}
+
+.design-vote-field :is(input, textarea) {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 2px solid var(--color-ink);
+  background: var(--color-paper);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--color-ink);
+}
+
+.design-vote-field :is(input, textarea):focus-visible {
+  outline: 2px solid var(--color-dawn);
+  outline-offset: 2px;
+}
+
+.design-vote-note,
+.design-vote-error {
+  font-family: var(--font-sans);
+  font-size: var(--text-body-sm);
+  color: var(--color-ink-soft);
+}
+
+.design-vote-error {
+  color: var(--color-dawn);
+}
+
+.design-vote-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1.25rem;
+  margin-top: 0.25rem;
+}
+
+.design-vote-cancel {
+  min-height: 2.75rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+
+.design-vote .ink-button[disabled] {
+  opacity: 0.6;
+}
+
+/*
+ * The values deck lives on paper whatever the phone theme: Golden Hour styles the
+ * shared deck for its dark cards, which would leave the hint and Next button white
+ * on white here.
+ */
+.values-swipe .swipe-deck-hint {
+  color: var(--color-ink);
+}
+
+.values-swipe .immersive-button,
+:root[data-mobile-theme='gold'] .values-swipe .immersive-button {
+  border: 2px solid var(--color-ink);
+  border-radius: 0;
+  background: var(--color-paper);
+  box-shadow: 3px 3px 0 var(--color-ink);
+  color: var(--color-ink);
+}
+
+:root[data-mobile-theme='gold'] .values-swipe .swipe-card {
+  border: 2px solid var(--color-ink);
+  border-radius: 0;
+  box-shadow: 6px 6px 0 var(--color-ink);
+}
+
+/* Values carry more words than a pathway: give the card more of the screen. */
+.values-swipe .swipe-deck-stage {
+  max-height: 66dvh;
+}
+
+/* On short phones the long line goes (it is on About), so the title never clips. */
+@media (max-height: 720px) {
+  .values-swipe .swipe-card-note {
+    display: none;
+  }
+}
+
+/* The design row scrolls sideways, which clips anything drawn outside it. */
+.home-design-option:focus-visible {
+  outline: 2px solid var(--color-dawn);
+  outline-offset: -4px;
 }

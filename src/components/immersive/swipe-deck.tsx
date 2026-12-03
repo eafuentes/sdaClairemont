@@ -9,6 +9,18 @@ import type { PathwayTile } from '@/content/pathways'
 import { cn } from '@/lib/utils'
 import { brandGradient } from '@/styles/palette'
 
+/**
+ * A card in the deck. The homepage pathways fit as they are; the core values add a
+ * line of body copy, a longer note, and where the photograph should be framed.
+ */
+export type DeckTile = Omit<PathwayTile, 'surface'> & {
+  surface:
+    | { kind: 'photo'; image: { src: string }; position?: string }
+    | Exclude<PathwayTile['surface'], { kind: 'photo' }>
+  body?: string
+  note?: string
+}
+
 /** Horizontal travel, in pixels, that counts as a swipe rather than a nudge. */
 const SWIPE = 72
 const FLING_MS = 300
@@ -22,7 +34,16 @@ const FLING_MS = 300
  * scrolling stays with the browser (`touch-action: pan-y`), so a thumb that meant to
  * scroll the page never gets caught by the deck.
  */
-export function SwipeDeck({ tiles }: { tiles: readonly PathwayTile[] }) {
+export function SwipeDeck({
+  tiles,
+  noun = 'pathway',
+  className,
+}: {
+  tiles: readonly DeckTile[]
+  /** What one card is, for the Next button's accessible name. */
+  noun?: string
+  className?: string
+}) {
   const [top, setTop] = useState(0)
   const topRef = useRef<HTMLAnchorElement>(null)
   const drag = useRef({ x: 0, dx: 0, active: false, moved: false })
@@ -85,14 +106,14 @@ export function SwipeDeck({ tiles }: { tiles: readonly PathwayTile[] }) {
   }
 
   return (
-    <div className="swipe-deck">
+    <div className={cn('swipe-deck', className)}>
       <div className="swipe-deck-stage">
         {tiles.map((tile, index) => {
           const depth = (index - top + count) % count
           const isTop = depth === 0
           return (
             <Link
-              key={tile.href}
+              key={`${tile.href}-${tile.title}`}
               ref={isTop ? topRef : undefined}
               className={cn('swipe-card', isTop && 'is-top')}
               draggable={false}
@@ -118,6 +139,9 @@ export function SwipeDeck({ tiles }: { tiles: readonly PathwayTile[] }) {
                   fill
                   sizes="88vw"
                   src={tile.surface.image.src}
+                  style={
+                    tile.surface.position ? { objectPosition: tile.surface.position } : undefined
+                  }
                 />
               ) : (
                 <span
@@ -131,6 +155,8 @@ export function SwipeDeck({ tiles }: { tiles: readonly PathwayTile[] }) {
                   {index + 1} / {count}
                 </span>
                 <span className="swipe-card-title">{tile.title}</span>
+                {tile.body ? <span className="swipe-card-body">{tile.body}</span> : null}
+                {tile.note ? <span className="swipe-card-note">{tile.note}</span> : null}
                 <span className="swipe-card-hint">
                   {tile.hint}
                   <Icon name="arrow-right" />
@@ -147,7 +173,7 @@ export function SwipeDeck({ tiles }: { tiles: readonly PathwayTile[] }) {
         </p>
         <button className="immersive-button press" onClick={() => advance(1)} type="button">
           Next
-          <span className="sr-only"> pathway</span>
+          <span className="sr-only"> {noun}</span>
           <Icon name="arrow-right" />
         </button>
       </div>

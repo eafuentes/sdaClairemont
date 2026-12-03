@@ -2,6 +2,8 @@
 
 import { useLayoutEffect } from 'react'
 
+import { DesignVote } from '@/components/home/design-vote'
+
 import {
   DEFAULT_HOME_DESIGN,
   HOME_DESIGN_KEY,
@@ -63,6 +65,7 @@ export function HomeDesignSwitch() {
           </button>
         ))}
       </div>
+      <DesignVote labels={LABELS} />
     </div>
   )
 }
@@ -81,6 +84,13 @@ function resolveDesign(): HomeDesign {
 
 function mark(design: HomeDesign) {
   document.querySelectorAll<HTMLButtonElement>('.home-design-option').forEach((button) => {
-    button.setAttribute('aria-checked', String(button.dataset.design === design))
+    const selected = button.dataset.design === design
+    button.setAttribute('aria-checked', String(selected))
+    // On a phone the row scrolls sideways: keep the selected design in view.
+    const row = button.parentElement
+    if (selected && row && row.scrollWidth > row.clientWidth) {
+      const offset = button.getBoundingClientRect().left - row.getBoundingClientRect().left
+      row.scrollLeft += offset - (row.clientWidth - button.offsetWidth) / 2
+    }
   })
 }

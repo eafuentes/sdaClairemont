@@ -6,6 +6,7 @@ import { Marquee } from '@/components/immersive/marquee'
 import { StackCard } from '@/components/immersive/stack-card'
 import { Container } from '@/components/layout/container'
 import { PosterHero } from '@/components/home/poster-home'
+import { ValuesDeck } from '@/components/home/values-deck'
 import { SermonFrame } from '@/components/home/sermon-frame'
 import { Button } from '@/components/ui/button'
 import { Eyebrow } from '@/components/ui/eyebrow'
@@ -242,27 +243,31 @@ export function DirectionHome({
           <h2 className="mt-5 max-w-[14ch] font-display text-display-2 text-ink" id={id('values')}>
             Our three core values
           </h2>
-          <ul className="mt-10 grid gap-8 lg:grid-cols-3 lg:gap-10">
-            {coreValues.map((value, index) => (
-              <li key={value.name} className={cn('home-value', ink && 'home-value-ink')}>
-                <div className="home-value-photo">
-                  <Image
-                    alt={value.photo.alt}
-                    className="object-cover"
-                    fill
-                    sizes="(min-width: 1024px) 26rem, 6rem"
-                    src={value.photo.src}
-                    style={{ objectPosition: value.photo.position }}
-                  />
-                </div>
-                <div className="home-value-words">
-                  <p className="font-sans text-eyebrow text-dawn uppercase">0{index + 1}</p>
-                  <h3 className="mt-3 font-display text-heading-2 text-ink">{value.name}</h3>
-                  <p className="mt-3 font-sans text-body text-ink-soft">{value.line}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
+          {inkButtons ? (
+            <ValuesDeck />
+          ) : (
+            <ul className="mt-10 grid gap-8 lg:grid-cols-3 lg:gap-10">
+              {coreValues.map((value, index) => (
+                <li key={value.name} className="home-value">
+                  <div className="home-value-photo">
+                    <Image
+                      alt={value.photo.alt}
+                      className="object-cover"
+                      fill
+                      sizes="(min-width: 1024px) 26rem, 6rem"
+                      src={value.photo.src}
+                      style={{ objectPosition: value.photo.position }}
+                    />
+                  </div>
+                  <div className="home-value-words">
+                    <p className="font-sans text-eyebrow text-dawn uppercase">0{index + 1}</p>
+                    <h3 className="mt-3 font-display text-heading-2 text-ink">{value.name}</h3>
+                    <p className="mt-3 font-sans text-body text-ink-soft">{value.line}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
           <p className="mt-10 font-sans text-body-sm text-ink-muted uppercase">{valuesBanner}</p>
           <p
             className={cn(
