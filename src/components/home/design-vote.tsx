@@ -76,6 +76,7 @@ export function DesignVote({ labels }: { labels: Record<HomeDesign, string> }) {
     const comment = String(form.get('comment') ?? '')
       .trim()
       .slice(0, 1000)
+    if (!name) return // `required` and `pattern` stop this in the browser; belt and braces.
     setStatus('sending')
     try {
       const voterId = saved?.voterId ?? newVoterId()
@@ -87,7 +88,7 @@ export function DesignVote({ labels }: { labels: Record<HomeDesign, string> }) {
         .insert({
           voter_id: voterId,
           design: choice,
-          name: name || null,
+          name,
           comment: comment || null,
           device: deviceKind(),
         })
@@ -162,8 +163,16 @@ export function DesignVote({ labels }: { labels: Record<HomeDesign, string> }) {
             </fieldset>
 
             <label className="design-vote-field">
-              <span>Your name (optional)</span>
-              <input autoComplete="name" maxLength={80} name="name" type="text" />
+              <span>Your name</span>
+              <input
+                autoComplete="name"
+                maxLength={80}
+                name="name"
+                pattern=".*\S.*"
+                required
+                title="Please enter your name."
+                type="text"
+              />
             </label>
             <label className="design-vote-field">
               <span>What would you change? (optional)</span>
