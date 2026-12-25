@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 
 import { PathwayTiles } from '@/components/brand/pathway-tiles'
 import { DirectionHome } from '@/components/home/direction-home'
+import { PathwayHome } from '@/components/home/pathway-home'
 import { HomeDesignSwitch } from '@/components/home/home-design-switch'
 import { DaylightHero } from '@/components/hero/daylight-hero'
 import { InlineScript } from '@/components/immersive/inline-script'
@@ -27,7 +28,8 @@ interface HomeDocumentProps {
  *
  * Paper, Ink & Brush, and Poster are three designs of the same leadership
  * homepage, switched from the review control. Current is the homepage as it
- * stands, kept so the pastors can compare. The choice is stored on this device
+ * stands, kept so the pastors can compare. Pathway is the pastors' DiscipleSHIFT
+ * brief, opening on Current's church film. The choice is stored on this device
  * and in the URL.
  */
 export function HomeDocument({ arrival, page }: HomeDocumentProps) {
@@ -63,6 +65,9 @@ export function HomeDocument({ arrival, page }: HomeDocumentProps) {
             ) : null}
           </ChapterAtmosphere>
         </div>
+      </div>
+      <div className="home-slot home-slot-pathway">
+        <PathwayHome page={page} />
       </div>
       <HomeDesignSwitch />
     </>

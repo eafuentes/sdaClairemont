@@ -16,7 +16,8 @@ html[data-home-design='ink'] .home-slot-ink,
 html[data-home-design='poster'] .home-slot-poster,
 html[data-home-design='harbor'] .home-slot-poster,
 html[data-home-design='current'] .home-slot-current,
-html[data-home-design='daylight'] .home-slot-current {
+html[data-home-design='daylight'] .home-slot-current,
+html[data-home-design='pathway'] .home-slot-pathway {
   display: block !important;
 }
 
@@ -109,7 +110,8 @@ html[data-home-design='ink'] .home-design-option[data-design='ink'],
 html[data-home-design='poster'] .home-design-option[data-design='poster'],
 html[data-home-design='harbor'] .home-design-option[data-design='harbor'],
 html[data-home-design='current'] .home-design-option[data-design='current'],
-html[data-home-design='daylight'] .home-design-option[data-design='daylight'] {
+html[data-home-design='daylight'] .home-design-option[data-design='daylight'],
+html[data-home-design='pathway'] .home-design-option[data-design='pathway'] {
   background: var(--color-ink);
   color: var(--color-paper);
 }

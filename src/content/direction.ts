@@ -12,7 +12,15 @@
  * dark scrims, the words on white beneath it. Current stays as the baseline.
  */
 /** Also listed in the design_votes CHECK (supabase/migrations): change both together. */
-export const HOME_DESIGNS = ['paper', 'ink', 'poster', 'harbor', 'current', 'daylight'] as const
+export const HOME_DESIGNS = [
+  'paper',
+  'ink',
+  'poster',
+  'harbor',
+  'current',
+  'daylight',
+  'pathway',
+] as const
 export type HomeDesign = (typeof HOME_DESIGNS)[number]
 
 export const DEFAULT_HOME_DESIGN: HomeDesign = 'paper'

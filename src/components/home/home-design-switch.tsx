@@ -20,6 +20,7 @@ const LABELS: Record<HomeDesign, string> = {
   harbor: 'Harbor',
   current: 'Current',
   daylight: 'Daylight',
+  pathway: 'Pathway',
 }
 
 /**
