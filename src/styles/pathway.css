@@ -482,7 +482,7 @@ html.header-over-media .pw-hero-stage {
 }
 
 .pw-h3 {
-  margin: clamp(3.5rem, 7vw, 6rem) 0 0;
+  margin: 0;
   padding-bottom: 1rem;
   border-bottom: 1px solid var(--pw-line);
   font-size: 1rem;
@@ -490,60 +490,386 @@ html.header-over-media .pw-hero-stage {
   color: var(--pw-muted);
 }
 
+/*
+ * What we value: a stack of paper. Every sheet shares one grid cell, so the stack is
+ * as tall as its longest sheet. Depth 0 is on top; 1 and 2 lie under it, askew, with
+ * their edges showing. `--pw-drag` is the hand's travel in pixels, set while sliding.
+ */
+.pw-who {
+  overflow-x: clip;
+}
+
 .pw-values {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.pw-value {
   display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr);
-  align-items: center;
-  gap: 0.35rem 1.25rem;
-  padding: 1.25rem 0;
-  border-bottom: 1px solid var(--pw-line);
+  gap: 2rem;
+  margin-top: clamp(3.5rem, 7vw, 6rem);
 }
 
-.pw-value-art {
+@media (min-width: 1024px) {
+  .pw-values {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: center;
+    gap: 6rem;
+  }
+}
+
+.pw-values-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 0.75rem;
+}
+
+.pw-values-tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 1rem 0 1.1rem;
+  border: 0;
+  background: none;
+  color: var(--pw-muted);
+  font:
+    700 0.9375rem/1.2 Arial,
+    Helvetica,
+    sans-serif;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    color 0.3s ease-out,
+    translate 0.6s var(--pw-ease);
+}
+
+.pw-values-tab::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 3px;
+  background: var(--pw-red);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s var(--pw-ease);
+}
+
+.pw-values-tab:hover,
+.pw-values-tab[aria-selected='true'] {
+  color: var(--pw-navy);
+}
+
+.pw-values-tab[aria-selected='true']::after {
+  transform: scaleX(1);
+}
+
+.pw-values-tab:focus-visible,
+.pw-sheet:focus-visible {
+  outline: 3px solid var(--pw-red);
+  outline-offset: 4px;
+}
+
+.pw-values-tab-art {
   position: relative;
   display: block;
-  width: 4.5rem;
+  width: 2.75rem;
   aspect-ratio: 1;
-  grid-row: span 2;
+  flex: none;
+  border-radius: 4px;
+  background: var(--pw-panel);
+  opacity: 0.6;
+  transition:
+    opacity 0.3s ease-out,
+    scale 0.6s var(--pw-ease);
 }
 
-.pw-value-art img {
+.pw-values-tab-art img {
   object-fit: contain;
+  padding: 0.2rem;
 }
 
-.pw-value-name {
-  font-size: clamp(1.375rem, 1rem + 1.7vw, 2.5rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+.pw-values-tab[aria-selected='true'] .pw-values-tab-art {
+  opacity: 1;
+  scale: 1.08;
 }
 
-.pw-value-line {
-  font-size: 1.0625rem;
+.pw-values-hint {
+  margin: 1rem 0 0;
+  font-size: 0.9375rem;
   line-height: 1.5;
   color: var(--pw-muted);
 }
 
 @media (min-width: 1024px) {
-  .pw-value {
-    grid-template-columns: 7rem minmax(0, 1fr) minmax(0, 1.1fr);
-    gap: 3rem;
-    padding: 1.5rem 0;
+  .pw-values-tabs {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .pw-value-art {
-    width: 7rem;
-    grid-row: auto;
+  .pw-values-tab {
+    flex-direction: row;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--pw-line);
+    font-size: clamp(1.5rem, 0.9rem + 1.1vw, 2.25rem);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
   }
 
-  .pw-value-line {
+  .pw-values-tab[aria-selected='true'] {
+    translate: 0.75rem 0;
+  }
+
+  .pw-values-tab::after {
+    right: auto;
+    left: -0.75rem;
+    width: calc(100% + 0.75rem);
+  }
+
+  .pw-values-tab-art {
+    width: 3.5rem;
+  }
+
+  .pw-values-hint {
+    margin-top: 1.5rem;
+  }
+}
+
+.pw-paper {
+  display: grid;
+  padding: 1rem 1.25rem 2rem 0.5rem;
+}
+
+@media (min-width: 1024px) {
+  .pw-paper {
+    padding: 1.5rem 2.5rem 3rem 1rem;
+  }
+}
+
+.pw-sheet {
+  --x: 0px;
+  --y: 0px;
+  --r: 0deg;
+  --s: 1;
+
+  position: relative;
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+  padding: 1rem;
+  border: 1px solid var(--pw-line);
+  border-radius: 6px;
+  background: #ffffff;
+  box-shadow:
+    0 1px 2px rgb(20 40 59 / 0.06),
+    0 22px 44px -30px rgb(20 40 59 / 0.5);
+  transform: translate3d(calc(var(--x) + var(--pw-drag, 0) * 1px), var(--y), 0)
+    rotate(calc(var(--r) + var(--pw-drag, 0) * 0.03deg)) scale(var(--s));
+  transition: transform 0.75s var(--pw-ease);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.pw-sheet[data-depth='0'] {
+  z-index: 3;
+  cursor: grab;
+}
+
+.pw-sheet[data-depth='1'] {
+  --x: 0.9rem;
+  --y: 0.75rem;
+  --r: 2.2deg;
+  --s: 0.97;
+  z-index: 2;
+}
+
+.pw-sheet[data-depth='2'] {
+  --x: -0.6rem;
+  --y: 1.35rem;
+  --r: -2.6deg;
+  --s: 0.94;
+  z-index: 1;
+}
+
+.pw-sheet.is-dragging {
+  cursor: grabbing;
+  transition: none;
+}
+
+/* The turned page leaves the way it was pushed, above everything, then slips under. */
+.pw-sheet[data-leaving] {
+  --y: -4%;
+  --s: 1;
+  z-index: 4;
+  transition: transform 0.42s cubic-bezier(0.45, 0, 0.8, 0.35);
+}
+
+.pw-sheet[data-leaving='left'] {
+  --x: -120%;
+  --r: -9deg;
+}
+
+.pw-sheet[data-leaving='right'] {
+  --x: 120%;
+  --r: 9deg;
+}
+
+/* The sheets underneath are blank paper; their words arrive as each one lifts. */
+.pw-sheet-art,
+.pw-sheet-words {
+  transition: opacity 0.3s ease-out;
+}
+
+.pw-sheet:not([data-depth='0'], [data-leaving]) :is(.pw-sheet-art, .pw-sheet-words) {
+  opacity: 0;
+}
+
+.pw-sheet-art {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--pw-panel);
+}
+
+.pw-sheet-art img {
+  object-fit: contain;
+  padding: 6%;
+  /* A little parallax: the picture lags the paper as it slides. */
+  transform: translateX(calc(var(--pw-drag, 0) * -0.18px));
+  transition: transform 0.75s var(--pw-ease);
+  pointer-events: none;
+}
+
+.pw-sheet.is-dragging .pw-sheet-art img {
+  transition: none;
+}
+
+.pw-sheet-words {
+  display: block;
+  padding: 0 0.25rem 0.5rem;
+}
+
+.pw-sheet-name {
+  display: block;
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--pw-navy);
+}
+
+.pw-sheet-line {
+  display: block;
+  margin-top: 0.9rem;
+  font-size: 1.125rem;
+  line-height: 1.45;
+  color: var(--pw-navy);
+}
+
+.pw-sheet-detail {
+  display: block;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--pw-line);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--pw-muted);
+}
+
+.pw-sheet[data-depth='0'] .pw-sheet-art img {
+  animation: pw-sheet-art 1s var(--pw-ease) 0.2s both;
+}
+
+.pw-sheet[data-depth='0'] .pw-sheet-words > * {
+  animation: pw-sheet-word 0.7s var(--pw-ease) both;
+}
+
+.pw-sheet[data-depth='0'] .pw-sheet-name {
+  animation-delay: 0.22s;
+}
+
+.pw-sheet[data-depth='0'] .pw-sheet-line {
+  animation-delay: 0.3s;
+}
+
+.pw-sheet[data-depth='0'] .pw-sheet-detail {
+  animation-delay: 0.38s;
+}
+
+@keyframes pw-sheet-art {
+  from {
+    opacity: 0;
+    scale: 1.14;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes pw-sheet-word {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pw-sheet {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    align-items: stretch;
+    gap: 2.25rem;
+    min-height: 26rem;
+    padding: 1.25rem;
+  }
+
+  .pw-sheet {
+    align-content: stretch;
+  }
+
+  .pw-sheet[data-depth='1'] {
+    --x: 1.6rem;
+    --y: 0.9rem;
+    --r: 3deg;
+  }
+
+  .pw-sheet[data-depth='2'] {
+    --x: -1.1rem;
+    --y: 1.9rem;
+    --r: -3.4deg;
+  }
+
+  .pw-sheet-art {
+    aspect-ratio: auto;
+    min-height: 100%;
+  }
+
+  .pw-sheet-words {
+    align-self: center;
+    padding: 1rem 1.5rem 1rem 0;
+  }
+
+  .pw-sheet-line {
     font-size: 1.25rem;
+  }
+
+  .pw-sheet-detail {
+    font-size: 1.0625rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pw-sheet,
+  .pw-sheet-art img,
+  .pw-values-tab,
+  .pw-values-tab::after,
+  .pw-values-tab-art {
+    transition: none !important;
   }
 }
 

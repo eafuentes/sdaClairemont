@@ -78,18 +78,23 @@ export const pathwayValues = [
   {
     name: 'Biblical Truth',
     line: "We are shaped by and committed to God's Word.",
+    detail: 'Scripture guides our teaching, preaching, decisions, discipleship, and daily lives.',
     art: `${ART}/value-biblical-truth.svg`,
     artAlt: 'Jesus reaching out to a child who stands on an open Bible.',
   },
   {
     name: 'Authentic Community',
     line: 'We intentionally build meaningful, Christ-centered relationships.',
+    detail:
+      'Relationships where people are known, supported, encouraged, and given a place to belong.',
     art: `${ART}/value-authentic-community.svg`,
     artAlt: 'A circle of people whose arms meet in the shape of a heart.',
   },
   {
     name: 'Generational Discipleship',
     line: 'We intentionally develop disciples across every generation.',
+    detail:
+      'Children, youth, young adults, adults, families, and new believers, equipped to follow Jesus and disciple others.',
     art: `${ART}/value-generational-discipleship.svg`,
     artAlt: 'An older man, a woman and a child walking together on one path.',
   },

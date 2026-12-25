@@ -3,12 +3,8 @@ import Link from 'next/link'
 
 import { PathwayHero } from '@/components/home/pathway-hero'
 import { PathwaySteps } from '@/components/home/pathway-steps'
-import {
-  campaignWeekFor,
-  currentCampaign,
-  pathwayValues,
-  weeklyPractice,
-} from '@/content/discipleshift'
+import { PathwayValues } from '@/components/home/pathway-values'
+import { campaignWeekFor, currentCampaign, weeklyPractice } from '@/content/discipleshift'
 import { getUpcomingSabbath } from '@/lib/sabbath'
 import type { HomePageBundle } from '@/sanity/lib/load'
 
@@ -21,7 +17,7 @@ import type { HomePageBundle } from '@/sanity/lib/load'
  * as the opening, and Paper's white page with hairlines and framed photographs
  * for everything after it.
  *
- * Only the hero and the stage sequence need the browser; the rest renders on the
+ * Only the hero, the values and the stage sequence need the browser; the rest renders on the
  * server, including which Acts passage is "this Sabbath".
  */
 export function PathwayHome({ page }: { page: HomePageBundle }) {
@@ -53,18 +49,7 @@ export function PathwayHome({ page }: { page: HomePageBundle }) {
         </div>
 
         <div className="pw-wrap">
-          <h3 className="pw-h3">What we value</h3>
-          <ul className="pw-values">
-            {pathwayValues.map((value) => (
-              <li key={value.name} className="pw-value">
-                <span className="pw-value-art">
-                  <Image alt={value.artAlt} fill sizes="7rem" src={value.art} unoptimized />
-                </span>
-                <span className="pw-value-name">{value.name}</span>
-                <span className="pw-value-line">{value.line}</span>
-              </li>
-            ))}
-          </ul>
+          <PathwayValues />
         </div>
       </section>
 
