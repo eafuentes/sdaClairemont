@@ -18,10 +18,11 @@ type Leaving = { index: number; dir: 'left' | 'right' }
  * Pathway, "What we value": the three values as a stack of paper.
  *
  * One sheet sits on top, the other two lie under it, a little askew, their edges
- * showing. Slide the top sheet sideways and it leaves, then slips back under the
- * stack, and the next one lifts into place. The names beside the stack are tabs and do
- * the same thing for a mouse, a keyboard or a screen reader, so the gesture is never
- * the only way in.
+ * showing. Each is a photograph of the church with the kit's illustration pinned to
+ * its corner: the people, and the picture the brief gives the value. Slide the top
+ * sheet sideways and it leaves, then slips back under the stack, and the next one
+ * lifts into place. Next does the same, as on Ink & Brush's deck, and the names
+ * beside the stack are tabs, so the gesture is never the only way in.
  *
  * The stack is a CSS grid with every sheet in the same cell, so it is as tall as the
  * longest value and nothing is cut off on a narrow phone.
@@ -148,54 +149,78 @@ export function PathwayValues() {
             </button>
           ))}
         </div>
-        <p aria-hidden="true" className="pw-values-hint">
-          Slide the page to turn it, or choose a value.
-        </p>
       </div>
 
-      <div className="pw-paper">
-        {pathwayValues.map((value, index) => {
-          const depth = (index - active + COUNT) % COUNT
-          const isTop = depth === 0
-          const isLeaving = leaving?.index === index
-          return (
-            <div
-              key={value.name}
-              ref={(node) => {
-                sheets.current[index] = node
-              }}
-              aria-hidden={!isTop}
-              aria-labelledby={`${base}-tab-${index}`}
-              className="pw-sheet"
-              data-depth={depth}
-              data-leaving={isLeaving ? leaving.dir : undefined}
-              id={`${base}-sheet-${index}`}
-              inert={!isTop}
-              onPointerCancel={isTop ? onPointerEnd : undefined}
-              onPointerDown={isTop ? onPointerDown : undefined}
-              onPointerMove={isTop ? onPointerMove : undefined}
-              onPointerUp={isTop ? onPointerEnd : undefined}
-              role="tabpanel"
-              tabIndex={isTop ? 0 : -1}
-            >
-              <span className="pw-sheet-art">
-                <Image
-                  alt={value.artAlt}
-                  draggable={false}
-                  fill
-                  sizes="(min-width: 1024px) 22rem, 70vw"
-                  src={value.art}
-                  unoptimized
-                />
-              </span>
-              <span className="pw-sheet-words">
-                <span className="pw-sheet-name">{value.name}</span>
-                <span className="pw-sheet-line">{value.line}</span>
-                <span className="pw-sheet-detail">{value.detail}</span>
-              </span>
-            </div>
-          )
-        })}
+      <div className="pw-values-desk">
+        <div className="pw-paper">
+          {pathwayValues.map((value, index) => {
+            const depth = (index - active + COUNT) % COUNT
+            const isTop = depth === 0
+            const isLeaving = leaving?.index === index
+            return (
+              <div
+                key={value.name}
+                ref={(node) => {
+                  sheets.current[index] = node
+                }}
+                aria-hidden={!isTop}
+                aria-labelledby={`${base}-tab-${index}`}
+                className="pw-sheet"
+                data-depth={depth}
+                data-leaving={isLeaving ? leaving.dir : undefined}
+                id={`${base}-sheet-${index}`}
+                inert={!isTop}
+                onPointerCancel={isTop ? onPointerEnd : undefined}
+                onPointerDown={isTop ? onPointerDown : undefined}
+                onPointerMove={isTop ? onPointerMove : undefined}
+                onPointerUp={isTop ? onPointerEnd : undefined}
+                role="tabpanel"
+                tabIndex={isTop ? 0 : -1}
+              >
+                <span className="pw-sheet-media">
+                  <span className="pw-sheet-photo">
+                    <Image
+                      alt={value.photo.alt}
+                      className="object-cover"
+                      draggable={false}
+                      fill
+                      sizes="(min-width: 1024px) 26rem, 85vw"
+                      src={value.photo.src}
+                      style={{ objectPosition: value.photo.position }}
+                    />
+                  </span>
+                  <span className="pw-sheet-badge">
+                    <Image
+                      alt=""
+                      draggable={false}
+                      fill
+                      sizes="4.5rem"
+                      src={value.art}
+                      unoptimized
+                    />
+                  </span>
+                </span>
+                <span className="pw-sheet-words">
+                  <span className="pw-sheet-name">{value.name}</span>
+                  <span className="pw-sheet-line">{value.line}</span>
+                  <span className="pw-sheet-detail">{value.detail}</span>
+                </span>
+              </div>
+            )
+          })}
+        </div>
+        <div className="pw-values-foot">
+          <p aria-hidden="true" className="pw-values-hint">
+            Slide the page to turn it.
+          </p>
+          <button
+            className="pw-button pw-button-outline"
+            onClick={() => turnTo(nextOf(active), 'left')}
+            type="button"
+          >
+            Next value
+          </button>
+        </div>
       </div>
     </div>
   )

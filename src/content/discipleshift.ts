@@ -81,6 +81,11 @@ export const pathwayValues = [
     detail: 'Scripture guides our teaching, preaching, decisions, discipleship, and daily lives.',
     art: `${ART}/value-biblical-truth.svg`,
     artAlt: 'Jesus reaching out to a child who stands on an open Bible.',
+    photo: {
+      src: '/images/life/open-bible.webp',
+      alt: 'A study Bible open to Romans, held in the pew during worship.',
+      position: '50% 50%',
+    },
   },
   {
     name: 'Authentic Community',
@@ -89,6 +94,11 @@ export const pathwayValues = [
       'Relationships where people are known, supported, encouraged, and given a place to belong.',
     art: `${ART}/value-authentic-community.svg`,
     artAlt: 'A circle of people whose arms meet in the shape of a heart.',
+    photo: {
+      src: '/images/life/fellowship-kitchen.webp',
+      alt: 'Clairemont members gathered around the fellowship kitchen island after the service.',
+      position: '50% 45%',
+    },
   },
   {
     name: 'Generational Discipleship',
@@ -97,6 +107,11 @@ export const pathwayValues = [
       'Children, youth, young adults, adults, families, and new believers, equipped to follow Jesus and disciple others.',
     art: `${ART}/value-generational-discipleship.svg`,
     artAlt: 'An older man, a woman and a child walking together on one path.',
+    photo: {
+      src: '/images/pastor-website-assets/pastor-team.webp',
+      alt: 'Pastor Robert Berry and Pastor London L. Lee standing together in the Clairemont sanctuary.',
+      position: '50% 22%',
+    },
   },
 ] as const
 
