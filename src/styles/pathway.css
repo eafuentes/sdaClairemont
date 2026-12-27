@@ -218,6 +218,49 @@ html[data-home-design='pathway'] .site-header-cta {
   outline-color: #ffffff;
 }
 
+/*
+ * A DiscipleSHIFT name with its mark as the first letter (see ShiftName). The mark
+ * stands on the baseline, a little taller than the capitals, as in the kit's lockup.
+ */
+.pw-shift {
+  display: inline-block;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.pw-shift-word {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+.pw-shift-letter {
+  width: auto;
+  height: 1.2em;
+  margin-right: 0.06em;
+}
+
+.pw-shift-accent {
+  color: var(--pw-red);
+}
+
+.pw-shift[data-tone='red'] .pw-shift-accent {
+  color: var(--pw-navy);
+}
+
+.pw-shift-display {
+  font-family: 'DiscipleSHIFT Display', Arial, Helvetica, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.pw-shift-display .pw-shift-letter {
+  height: 0.86em;
+  margin-right: 0.06em;
+}
+
 /* --- 01 The film ------------------------------------------------------------ */
 
 .pw-hero {
@@ -1202,19 +1245,8 @@ html.header-over-media .pw-hero-stage {
 }
 
 .pw-panel-shift {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin: 0;
-  font-size: 0.9375rem;
-  font-weight: 700;
-}
-
-.pw-panel-shift img {
-  width: 1.75rem;
-  height: 1.75rem;
-  border-radius: 4px;
-  background: #ffffff;
+  display: block;
+  font-size: 1.375rem;
 }
 
 .pw-panel-focus {
@@ -1301,12 +1333,7 @@ html.header-over-media .pw-hero-stage {
   }
 
   .pw-panel-shift {
-    font-size: 1.0625rem;
-  }
-
-  .pw-panel-shift img {
-    width: 2.25rem;
-    height: 2.25rem;
+    font-size: 1.75rem;
   }
 
   .pw-panel-invite {
@@ -1330,24 +1357,30 @@ html.header-over-media .pw-hero-stage {
   color: #ffffff;
 }
 
-.pw-now-grid {
+.pw-now :is(.pw-road, .pw-road-button, .pw-practice-toggle):focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.pw-now-head {
   display: grid;
-  gap: 4rem;
+  gap: 2rem;
 }
 
-@media (min-width: 1024px) {
-  .pw-now-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 6rem;
-  }
-}
-
-.pw-now-grid > * {
+.pw-now-head > * {
   min-width: 0;
 }
 
-.pw-now-main {
+.pw-now-head > :first-child {
   container-type: inline-size;
+}
+
+@media (min-width: 1024px) {
+  .pw-now-head {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: end;
+    gap: 5rem;
+  }
 }
 
 .pw-now-season {
@@ -1357,75 +1390,252 @@ html.header-over-media .pw-hero-stage {
   color: rgb(255 255 255 / 0.8);
 }
 
-.pw-now-brand {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin: 1.75rem 0 1.25rem;
-}
-
-.pw-now-mark {
-  display: grid;
-  width: 4.5rem;
-  height: 4.5rem;
-  flex-shrink: 0;
-  place-items: center;
-  border-radius: 6px;
-  background: #ffffff;
-}
-
-.pw-now-mark img {
-  width: 3.25rem;
-  height: 3.25rem;
-}
-
+/* The series name in the kit's lettering, its R the R mark. Thirteen wide letters. */
 .pw-now-shift {
-  font-family: 'DiscipleSHIFT Display', Arial, Helvetica, sans-serif;
-  /* Thirteen wide letters beside the mark: sized to what is left of the column. */
-  font-size: min(clamp(1.75rem, 1rem + 2.4vw, 3rem), calc((100cqi - 5.5rem) / 11.5));
-  line-height: 1;
-  text-transform: uppercase;
+  display: block;
+  margin: 1.5rem 0 1.25rem;
+  font-size: min(clamp(2rem, 1rem + 3.4vw, 4.25rem), calc(100cqi / 10.6));
   color: #ffffff;
 }
 
 .pw-now-summary {
   max-width: 40ch;
-  margin: 1.25rem 0 0;
+  margin: 0 0 1.75rem;
   font-size: 1.1875rem;
   line-height: 1.55;
   color: rgb(255 255 255 / 0.86);
 }
 
-.pw-now-week {
-  margin: 2.25rem 0;
-  padding: 1.25rem 0;
-  border-top: 1px solid rgb(255 255 255 / 0.22);
-  border-bottom: 1px solid rgb(255 255 255 / 0.22);
+/* The road: thirteen Sabbaths along one line, scrolled sideways. */
+.pw-road-block {
+  margin-top: clamp(3.5rem, 7vw, 6rem);
 }
 
-.pw-now-week dt {
-  font-size: 0.9375rem;
+.pw-road-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.pw-road-title {
+  margin: 0;
+  font-size: 1rem;
   font-weight: 700;
+  color: rgb(255 255 255 / 0.8);
+}
+
+.pw-road-nudge {
+  display: none;
+  gap: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .pw-road-nudge {
+    display: flex;
+  }
+}
+
+.pw-road-button {
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border: 1.5px solid rgb(255 255 255 / 0.55);
+  border-radius: 4px;
+  background: none;
+  color: #ffffff;
+  font:
+    700 0.875rem/1 Arial,
+    Helvetica,
+    sans-serif;
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease-out,
+    color 0.18s ease-out;
+}
+
+.pw-road-button:hover {
+  background: #ffffff;
+  color: var(--pw-navy);
+}
+
+.pw-road {
+  --road-h: 7.5rem;
+  --col: 13.5rem;
+
+  margin-top: 0.5rem;
+  padding: 0 1.25rem 1.25rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 1.25rem;
+  scrollbar-color: rgb(255 255 255 / 0.3) transparent;
+  scrollbar-width: thin;
+  cursor: grab;
+}
+
+.pw-road.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+@media (min-width: 768px) {
+  .pw-road {
+    --col: 15rem;
+
+    padding-inline: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pw-road {
+    --col: 16.5rem;
+
+    padding-inline: max(4rem, calc((100vw - 88rem) / 2 + 4rem));
+  }
+}
+
+.pw-road-track {
+  position: relative;
+  width: calc(var(--weeks) * var(--col));
+}
+
+.pw-road-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--road-h);
+  overflow: visible;
+  fill: none;
+}
+
+.pw-road-ahead {
+  stroke: rgb(255 255 255 / 0.35);
+  stroke-dasharray: 0.0025 0.004;
+  stroke-width: 2;
+}
+
+.pw-road-walked {
+  stroke: var(--pw-red);
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+
+.pw-road-stops {
+  position: relative;
+  display: grid;
+  grid-auto-columns: var(--col);
+  grid-auto-flow: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pw-road-stop {
+  --dot-y: calc(var(--y) * var(--road-h) / 100);
+
+  position: relative;
+  padding: calc(var(--road-h) + 1rem) 0.85rem 0;
+  text-align: center;
+  scroll-snap-align: center;
+}
+
+.pw-road-dot {
+  position: absolute;
+  top: var(--dot-y);
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgb(255 255 255 / 0.7);
+  border-radius: 50%;
+  background: var(--pw-navy);
+  translate: -50% -50%;
+}
+
+.pw-road-stop[data-state='past'] .pw-road-dot {
+  border-color: #ffffff;
+  background: #ffffff;
+}
+
+.pw-road-stop[data-state='current'] .pw-road-dot {
+  width: 26px;
+  height: 26px;
+  border: 5px solid #ffffff;
+  background: var(--pw-red);
+  box-shadow: 0 0 0 6px rgb(215 41 50 / 0.35);
+}
+
+.pw-road-flag {
+  position: absolute;
+  top: calc(var(--dot-y) - 2.6rem);
+  left: 50%;
+  padding: 0.3rem 0.55rem;
+  border-radius: 2px;
+  background: #ffffff;
+  color: var(--pw-navy);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  translate: -50% 0;
+}
+
+.pw-road-date {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   color: rgb(255 255 255 / 0.78);
 }
 
-.pw-now-passage {
-  margin: 0.4rem 0 0;
-  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+.pw-road-passage {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 1.125rem;
   font-weight: 700;
-  letter-spacing: -0.01em;
+  line-height: 1.3;
+  text-wrap: balance;
 }
 
-.pw-now-focus {
-  margin: 0.3rem 0 0;
-  font-size: 1.0625rem;
-  color: rgb(255 255 255 / 0.82);
+.pw-road-focus {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: rgb(255 255 255 / 0.78);
+  text-wrap: balance;
+}
+
+.pw-road-stop[data-state='current'] .pw-road-passage {
+  font-size: 1.3125rem;
+}
+
+.pw-road-stop[data-state='current'] .pw-road-date {
+  color: #ffffff;
+}
+
+/* The Tuesday practice: three words, one open at a time. */
+.pw-practice {
+  display: grid;
+  gap: 2rem;
+  margin-top: clamp(4rem, 8vw, 7rem);
+}
+
+@media (min-width: 1024px) {
+  .pw-practice {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr);
+    align-items: start;
+    gap: 4rem;
+  }
 }
 
 .pw-practice-title {
   margin: 0;
   font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem);
   font-weight: 700;
+  line-height: 1.15;
   letter-spacing: -0.015em;
 }
 
@@ -1437,49 +1647,151 @@ html.header-over-media .pw-hero-stage {
   color: rgb(255 255 255 / 0.82);
 }
 
-.pw-practice-list {
-  margin: 2rem 0 0;
+.pw-practice-row {
+  margin: 0;
   padding: 0;
   list-style: none;
   border-top: 1px solid rgb(255 255 255 / 0.22);
 }
 
-.pw-practice-list li {
-  display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr);
-  align-items: center;
-  gap: 0.25rem 1.25rem;
-  padding: 1.25rem 0;
+.pw-practice-item {
+  position: relative;
   border-bottom: 1px solid rgb(255 255 255 / 0.22);
+  transition: padding-bottom 0.5s var(--pw-ease);
+}
+
+.pw-practice-item[data-open] {
+  padding-bottom: 1.25rem;
+}
+
+.pw-practice-toggle {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.25rem 0;
+  border: 0;
+  background: none;
+  color: #ffffff;
+  text-align: left;
+  cursor: pointer;
 }
 
 .pw-practice-art {
   position: relative;
   display: block;
-  width: 4.5rem;
-  height: 4.5rem;
-  grid-row: span 2;
+  width: 4rem;
+  height: 4rem;
+  flex: none;
   overflow: hidden;
   border-radius: 6px;
   background: #ffffff;
+  transition:
+    width 0.6s var(--pw-ease),
+    height 0.6s var(--pw-ease);
 }
 
 .pw-practice-art img {
-  padding: 0.4rem;
+  padding: 0.45rem;
   object-fit: contain;
 }
 
 .pw-practice-word {
   font-family: 'DiscipleSHIFT Display', Arial, Helvetica, sans-serif;
-  font-size: 1.75rem;
+  font-size: 2rem;
   line-height: 1;
   text-transform: uppercase;
+  opacity: 0.6;
+  transition: opacity 0.3s ease-out;
+}
+
+.pw-practice-item[data-open] .pw-practice-word,
+.pw-practice-toggle:hover .pw-practice-word {
+  opacity: 1;
+}
+
+.pw-practice-more {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s var(--pw-ease);
+}
+
+.pw-practice-item[data-open] .pw-practice-more {
+  grid-template-rows: 1fr;
 }
 
 .pw-practice-line {
-  font-size: 1.0625rem;
+  min-height: 0;
+  max-width: 30ch;
+  margin: 0;
+  overflow: hidden;
+  font-size: 1.125rem;
   line-height: 1.5;
-  color: rgb(255 255 255 / 0.86);
+  color: rgb(255 255 255 / 0.88);
+}
+
+/* Desktop: three columns side by side; the open one widens and its picture grows. */
+@media (min-width: 1024px) {
+  .pw-practice-row {
+    display: flex;
+    gap: 1.5rem;
+    border-top: 0;
+  }
+
+  .pw-practice-item {
+    min-width: 0;
+    flex: 1 1 0;
+    border-top: 1px solid rgb(255 255 255 / 0.22);
+    border-bottom: 0;
+    transition:
+      flex-grow 0.6s var(--pw-ease),
+      padding-bottom 0.5s var(--pw-ease);
+  }
+
+  .pw-practice-item::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--pw-red);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.6s var(--pw-ease);
+  }
+
+  .pw-practice-item[data-open] {
+    flex-grow: 2.2;
+  }
+
+  .pw-practice-item[data-open]::before {
+    transform: scaleX(1);
+  }
+
+  .pw-practice-toggle {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.5rem 0 1rem;
+  }
+
+  .pw-practice-item[data-open] .pw-practice-art {
+    width: 8rem;
+    height: 8rem;
+  }
+
+  .pw-practice-word {
+    font-size: 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pw-practice-item,
+  .pw-practice-item::before,
+  .pw-practice-art,
+  .pw-practice-more {
+    transition: none !important;
+  }
 }
 
 /* --- 05 Come worship with us ------------------------------------------------ */

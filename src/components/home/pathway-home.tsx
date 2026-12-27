@@ -2,9 +2,10 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import { PathwayHero } from '@/components/home/pathway-hero'
+import { PathwayNow } from '@/components/home/pathway-now'
 import { PathwaySteps } from '@/components/home/pathway-steps'
 import { PathwayValues } from '@/components/home/pathway-values'
-import { campaignWeekFor, currentCampaign, weeklyPractice } from '@/content/discipleshift'
+import { campaignWeekFor, currentCampaign } from '@/content/discipleshift'
 import { getUpcomingSabbath } from '@/lib/sabbath'
 import type { HomePageBundle } from '@/sanity/lib/load'
 
@@ -17,8 +18,8 @@ import type { HomePageBundle } from '@/sanity/lib/load'
  * as the opening, and Paper's white page with hairlines and framed photographs
  * for everything after it.
  *
- * Only the hero, the values and the stage sequence need the browser; the rest renders on the
- * server, including which Acts passage is "this Sabbath".
+ * The hero, the values, the stage wheel and the series road run in the browser; the
+ * rest renders on the server, including which Acts passage is "this Sabbath".
  */
 export function PathwayHome({ page }: { page: HomePageBundle }) {
   const { settings } = page
@@ -55,57 +56,10 @@ export function PathwayHome({ page }: { page: HomePageBundle }) {
 
       <PathwaySteps />
 
-      <section aria-labelledby="pw-now" className="pw-now">
-        <div className="pw-wrap pw-now-grid">
-          <div className="pw-now-main">
-            <p className="pw-now-season">Happening now, {currentCampaign.season}</p>
-            <div className="pw-now-brand">
-              <span className="pw-now-mark">
-                <Image alt="" height={56} src={currentCampaign.mark} unoptimized width={56} />
-              </span>
-              <span className="pw-now-shift">{currentCampaign.shift}</span>
-            </div>
-            <h2 className="pw-h2 pw-on-navy" id="pw-now">
-              {currentCampaign.title}
-            </h2>
-            <p className="pw-now-summary">{currentCampaign.summary}</p>
-
-            {thisWeek ? (
-              <dl className="pw-now-week">
-                <dt>
-                  {thisWeek.upcoming ? 'Begins Sabbath, ' : 'This Sabbath, '}
-                  {monthDay(thisWeek.week.date)}
-                </dt>
-                <dd className="pw-now-passage">{thisWeek.week.passage}</dd>
-                <dd className="pw-now-focus">{thisWeek.week.focus}</dd>
-              </dl>
-            ) : null}
-
-            <Link className="pw-button pw-button-red" href={currentCampaign.action.href}>
-              {currentCampaign.action.label}
-            </Link>
-          </div>
-
-          <div className="pw-practice">
-            <h3 className="pw-practice-title">A practice for every Tuesday</h3>
-            <p className="pw-practice-lede">
-              One passage a week, and three things to do with it. Take it on your own, or with your
-              Care Group.
-            </p>
-            <ol className="pw-practice-list">
-              {weeklyPractice.map((step) => (
-                <li key={step.word}>
-                  <span className="pw-practice-art">
-                    <Image alt="" fill sizes="4rem" src={step.art} unoptimized />
-                  </span>
-                  <span className="pw-practice-word">{step.word}</span>
-                  <span className="pw-practice-line">{step.line}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </div>
-      </section>
+      <PathwayNow
+        current={thisWeek ? currentCampaign.weeks.indexOf(thisWeek.week) : null}
+        upcoming={thisWeek?.upcoming ?? false}
+      />
 
       <section aria-labelledby="pw-visit" className="pw-visit">
         <div className="pw-wrap pw-visit-grid">
@@ -157,13 +111,4 @@ export function PathwayHome({ page }: { page: HomePageBundle }) {
       </section>
     </div>
   )
-}
-
-/** `2027-01-02` as "January 2". Parsed and formatted in UTC so the day cannot slip. */
-function monthDay(plainDate: string) {
-  return new Intl.DateTimeFormat('en-US', {
-    month: 'long',
-    day: 'numeric',
-    timeZone: 'UTC',
-  }).format(new Date(`${plainDate}T00:00:00Z`))
 }

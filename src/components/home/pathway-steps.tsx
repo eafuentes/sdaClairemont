@@ -5,9 +5,13 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 
+import { ShiftName, type ShiftTone } from '@/components/home/shift-name'
 import { pathwayStages } from '@/content/discipleshift'
 
 const LAST = pathwayStages.length - 1
+
+/** The chapter's colour at each stage: white, grey, navy, red. */
+const STAGE_TONE: readonly ShiftTone[] = ['light', 'light', 'navy', 'red']
 
 /*
  * Each stage holds still for a stretch of scroll, then the wheel turns to the next.
@@ -157,10 +161,11 @@ export function PathwaySteps() {
                   <h3 className="sr-only" id={`pw-stage-${index}-name`}>
                     {stage.stage}
                   </h3>
-                  <p className="pw-panel-shift">
-                    <Image alt="" height={36} src={stage.mark} unoptimized width={36} />
-                    {stage.shift}
-                  </p>
+                  <ShiftName
+                    className="pw-panel-shift"
+                    shift={stage.shift}
+                    tone={STAGE_TONE[index] ?? 'light'}
+                  />
                   <p className="pw-panel-focus">{stage.focus}</p>
                   <p className="pw-panel-invite">{stage.invitation}</p>
                   <Link className="pw-button pw-panel-button" href={stage.action.href}>
