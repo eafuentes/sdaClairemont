@@ -142,6 +142,8 @@ export interface CampaignWeek {
   date: string
   passage: string
   focus: string
+  /** Where the passage happens, as the dial names it. */
+  place: string
 }
 
 /**
@@ -162,39 +164,79 @@ export const currentCampaign = {
       date: '2027-01-02',
       passage: 'Luke 24:13–35, 44–49',
       focus: 'The risen Christ redirects life',
+      place: 'The road to Emmaus',
     },
-    { date: '2027-01-09', passage: 'Acts 1:1–14', focus: 'Kingdom expectations and prayer' },
-    { date: '2027-01-16', passage: 'Acts 2:22–47', focus: 'Conviction and common life' },
-    { date: '2027-01-23', passage: 'Acts 3:1–26; 4:1–22', focus: 'Compassion and bold witness' },
+    {
+      date: '2027-01-09',
+      passage: 'Acts 1:1–14',
+      focus: 'Kingdom expectations and prayer',
+      place: 'The Mount of Olives',
+    },
+    {
+      date: '2027-01-16',
+      passage: 'Acts 2:22–47',
+      focus: 'Conviction and common life',
+      place: 'Jerusalem, at Pentecost',
+    },
+    {
+      date: '2027-01-23',
+      passage: 'Acts 3:1–26; 4:1–22',
+      focus: 'Compassion and bold witness',
+      place: 'The temple in Jerusalem',
+    },
     {
       date: '2027-01-30',
       passage: 'Acts 5:1–42; 6:1–7; 8:1–4',
       focus: 'Integrity, service and witness',
+      place: 'Judea and Samaria',
     },
-    { date: '2027-02-06', passage: 'Acts 9:1–31', focus: 'Conversion and new purpose' },
+    {
+      date: '2027-02-06',
+      passage: 'Acts 9:1–31',
+      focus: 'Conversion and new purpose',
+      place: 'The road to Damascus',
+    },
     {
       date: '2027-02-13',
       passage: 'Acts 10:1–48; 11:1–18',
       focus: 'Inclusion and transformed attitudes',
+      place: 'Joppa and Caesarea',
     },
-    { date: '2027-02-20', passage: 'Acts 12:1–25; 13:1–52; 14:1–28', focus: 'Trust and mission' },
-    { date: '2027-02-27', passage: 'Acts 15:1–35; 16:1–40', focus: 'Grace, unity and obedience' },
-    { date: '2027-03-06', passage: 'Acts 17:1–34; 18:1–22', focus: 'Scripture and discernment' },
-    { date: '2027-03-13', passage: 'Acts 19:1–41; 20:1–38', focus: 'Renouncing rival allegiances' },
-    { date: '2027-03-20', passage: 'Acts 21:17–40; 22–26', focus: 'Faithful witness' },
-    { date: '2027-03-27', passage: 'Acts 27:1–44; 28:1–31', focus: 'Victory, and Communion' },
+    {
+      date: '2027-02-20',
+      passage: 'Acts 12:1–25; 13:1–52; 14:1–28',
+      focus: 'Trust and mission',
+      place: 'Antioch, Cyprus and Galatia',
+    },
+    {
+      date: '2027-02-27',
+      passage: 'Acts 15:1–35; 16:1–40',
+      focus: 'Grace, unity and obedience',
+      place: 'Jerusalem to Philippi',
+    },
+    {
+      date: '2027-03-06',
+      passage: 'Acts 17:1–34; 18:1–22',
+      focus: 'Scripture and discernment',
+      place: 'Thessalonica, Athens and Corinth',
+    },
+    {
+      date: '2027-03-13',
+      passage: 'Acts 19:1–41; 20:1–38',
+      focus: 'Renouncing rival allegiances',
+      place: 'Ephesus',
+    },
+    {
+      date: '2027-03-20',
+      passage: 'Acts 21:17–40; 22–26',
+      focus: 'Faithful witness',
+      place: 'Jerusalem and Caesarea',
+    },
+    {
+      date: '2027-03-27',
+      passage: 'Acts 27:1–44; 28:1–31',
+      focus: 'Victory, and Communion',
+      place: 'By sea to Rome',
+    },
   ] satisfies CampaignWeek[],
 } as const
-
-/**
- * The week to show for a given Sabbath: that Sabbath's passage while the series runs,
- * the first week (as "begins") before it starts, and nothing once it has ended.
- */
-export function campaignWeekFor(sabbath: string): { week: CampaignWeek; upcoming: boolean } | null {
-  const weeks = currentCampaign.weeks
-  const first = weeks[0]
-  if (!first) return null
-  if (sabbath < first.date) return { week: first, upcoming: true }
-  const week = weeks.find((entry) => entry.date === sabbath)
-  return week ? { week, upcoming: false } : null
-}

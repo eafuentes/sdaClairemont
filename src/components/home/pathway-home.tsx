@@ -5,7 +5,6 @@ import { PathwayHero } from '@/components/home/pathway-hero'
 import { PathwayNow } from '@/components/home/pathway-now'
 import { PathwaySteps } from '@/components/home/pathway-steps'
 import { PathwayValues } from '@/components/home/pathway-values'
-import { campaignWeekFor, currentCampaign } from '@/content/discipleshift'
 import { getUpcomingSabbath } from '@/lib/sabbath'
 import type { HomePageBundle } from '@/sanity/lib/load'
 
@@ -18,14 +17,13 @@ import type { HomePageBundle } from '@/sanity/lib/load'
  * as the opening, and Paper's white page with hairlines and framed photographs
  * for everything after it.
  *
- * The hero, the values, the stage wheel and the series road run in the browser; the
+ * The hero, the values, the stage wheel and the series dial run in the browser; the
  * rest renders on the server, including which Acts passage is "this Sabbath".
  */
 export function PathwayHome({ page }: { page: HomePageBundle }) {
   const { settings } = page
   const times = settings.serviceTimes.filter((service) => service.isPrimary)
   const shown = times.length > 0 ? times : settings.serviceTimes
-  const thisWeek = campaignWeekFor(getUpcomingSabbath())
 
   return (
     <div className="home-pathway">
@@ -56,10 +54,7 @@ export function PathwayHome({ page }: { page: HomePageBundle }) {
 
       <PathwaySteps />
 
-      <PathwayNow
-        current={thisWeek ? currentCampaign.weeks.indexOf(thisWeek.week) : null}
-        upcoming={thisWeek?.upcoming ?? false}
-      />
+      <PathwayNow sabbath={getUpcomingSabbath()} />
 
       <section aria-labelledby="pw-visit" className="pw-visit">
         <div className="pw-wrap pw-visit-grid">
