@@ -1357,7 +1357,7 @@ html.header-over-media .pw-hero-stage {
   color: #ffffff;
 }
 
-.pw-now :is(.pw-dial-button, .pw-practice-toggle):focus-visible {
+.pw-now :is(.pw-journey-button, .pw-practice-toggle):focus-visible {
   outline: 3px solid #ffffff;
   outline-offset: 3px;
 }
@@ -1407,282 +1407,254 @@ html.header-over-media .pw-hero-stage {
 }
 
 /*
- * The dial: thirteen Sabbaths on a ruler of days, read through a fixed needle. The
- * script writes `--p` (how far along, in Sabbaths) and `--m` (the month reel's place);
- * every movement below is worked out from those two numbers.
+ * The journey: thirteen cards in depth. The script writes `--p` (which Sabbath is in
+ * front, fractions included); each card works out its place from its own `--i`.
+ *   --o  how far the card is from the front, signed: -2 is two Sabbaths back
+ *   --a  the same, unsigned
  */
-.pw-dial {
-  --day: 1rem;
-  --week: calc(var(--day) * 7);
-
+.pw-journey {
   margin-top: clamp(3.5rem, 7vw, 6rem);
 }
 
-@media (min-width: 1024px) {
-  .pw-dial {
-    --day: 1.5rem;
-  }
-}
-
-.pw-dial-title {
-  margin: 0;
-  font-size: 1rem;
-  font-weight: 700;
-  color: rgb(255 255 255 / 0.8);
-}
-
-.pw-dial-read {
-  display: grid;
-  gap: 1.25rem;
-  margin-top: 1.25rem;
-}
-
-@media (min-width: 1024px) {
-  .pw-dial-read {
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: center;
-    gap: 4rem;
-  }
-}
-
-/* The date, as a calendar's two wheels: the month, and the day of the month. */
-.pw-dial-date {
+.pw-journey-bar {
   display: flex;
-  gap: 0.22em;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+.pw-journey-title {
   margin: 0;
-  font-size: clamp(4.5rem, 2.5rem + 9vw, 10rem);
+  font-size: 1.125rem;
   font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.045em;
-  font-variant-numeric: tabular-nums;
 }
 
-.pw-dial-reel {
-  display: block;
-  height: 1.05em;
-  overflow: hidden;
-}
-
-.pw-dial-day {
-  min-width: 1.3ch;
-}
-
-.pw-dial-strip {
-  display: block;
-}
-
-.pw-dial-strip > span {
-  display: block;
-  height: 1.05em;
-}
-
-.pw-dial-months {
-  transform: translateY(calc(var(--m) * -1.05em));
-}
-
-.pw-dial-days {
-  transform: translateY(calc(var(--p) * -1.05em));
-}
-
-/* The Sabbath's place, focus and passage: all thirteen in one cell, one at a time. */
-.pw-dial-panels {
-  display: grid;
-  min-height: 11rem;
-}
-
-.pw-dial-panel {
-  --d: max(var(--p) - var(--i), var(--i) - var(--p));
-
-  grid-area: 1 / 1;
-  align-self: center;
-  max-width: 34rem;
-  opacity: max(0, 1 - var(--d) * 2.2);
-  transform: translateX(calc((var(--i) - var(--p)) * 3rem));
-}
-
-.pw-dial-panel[aria-hidden='true'] {
-  pointer-events: none;
-}
-
-.pw-dial-panel p {
+.pw-journey-hint {
   margin: 0;
-}
-
-.pw-dial-when {
   font-size: 0.9375rem;
-  font-weight: 700;
-  color: rgb(255 255 255 / 0.8);
-}
-
-.pw-dial-place {
-  margin-top: 0.35rem !important;
-  font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.015em;
-  text-wrap: balance;
-}
-
-.pw-dial-focus {
-  margin-top: 0.75rem !important;
-  font-size: 1.1875rem;
-  line-height: 1.45;
-  color: rgb(255 255 255 / 0.9);
-}
-
-.pw-dial-passage {
-  margin-top: 0.25rem !important;
-  font-size: 1rem;
-  line-height: 1.45;
   color: rgb(255 255 255 / 0.72);
 }
 
-/* The ruler runs the full width of the page; the needle stays in the middle of it. */
-.pw-dial-gauge {
+.pw-stage {
+  --card: min(19rem, 78vw);
+  /* Space between neighbouring cards, as a share of a card's width. */
+  --spread: 0.66;
+
   position: relative;
-  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  margin-top: 1.25rem;
+  padding: 1.5rem 0 2rem;
+  overflow: hidden;
+  perspective: 1100px;
+  perspective-origin: 50% 40%;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.pw-dial-gauge:has(.pw-dial-ruler:focus-visible) {
+@media (min-width: 768px) {
+  .pw-stage {
+    --card: 22rem;
+    --spread: 0.8;
+  }
+}
+
+@media (min-width: 1280px) {
+  .pw-stage {
+    --card: 24rem;
+    --spread: 0.86;
+  }
+}
+
+.pw-stage.is-dragging {
+  cursor: grabbing;
+}
+
+.pw-stage:focus-visible {
   outline: 3px solid #ffffff;
-  outline-offset: 2px;
+  outline-offset: -3px;
 }
 
-.pw-dial-needle {
+.pw-deck {
+  display: grid;
+  justify-content: center;
+  transform-style: preserve-3d;
+}
+
+.pw-card {
+  --o: calc(var(--i) - var(--p));
+  --a: max(var(--o), -1 * var(--o));
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  grid-area: 1 / 1;
+  width: var(--card);
+  overflow: hidden;
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--pw-navy);
+  box-shadow:
+    0 1px 2px rgb(5 12 20 / 0.3),
+    0 24px 48px -18px rgb(5 12 20 / 0.7);
+  transform: translateX(calc(var(--o) * var(--card) * var(--spread)))
+    translateZ(calc(var(--a) * -7rem)) rotateY(calc(clamp(-1, var(--o), 1) * -38deg));
+  opacity: clamp(0, 3.4 - var(--a), 1);
+  backface-visibility: hidden;
+  cursor: pointer;
+  will-change: transform;
+}
+
+.pw-card[data-on] {
+  cursor: inherit;
+}
+
+/* The cards turned away dim, as if further from the light. */
+.pw-card::after {
   position: absolute;
-  z-index: 1;
-  top: 0.6rem;
-  left: 50%;
-  width: 4px;
-  height: 3.65rem;
-  border-radius: 2px;
-  background: var(--pw-red);
-  translate: -50% 0;
+  inset: 0;
+  background: var(--pw-navy);
+  content: '';
+  opacity: min(0.55, var(--a) * 0.32);
   pointer-events: none;
 }
 
-/* A notch on the needle's head, as on a tuning dial. */
-.pw-dial-needle::before {
-  position: absolute;
-  top: -0.55rem;
-  left: 50%;
-  border: 0.45rem solid transparent;
-  border-top-color: var(--pw-red);
-  content: '';
-  translate: -50% 0;
-}
-
-.pw-dial-ruler {
-  padding-inline: calc(50% - var(--week) / 2);
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  cursor: grab;
-  outline: none;
-  mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
-}
-
-.pw-dial-ruler::-webkit-scrollbar {
-  display: none;
-}
-
-.pw-dial-ruler.is-dragging {
-  scroll-snap-type: none;
-  cursor: grabbing;
-  user-select: none;
-}
-
-.pw-dial-weeks {
-  display: flex;
-  width: max-content;
+.pw-card p {
   margin: 0;
-  padding: 0;
-  list-style: none;
 }
 
-/*
- * One Sabbath's stretch of the ruler: seven days, the Sabbath in the middle. The six
- * weekdays are a painted row of short ticks; the Sabbath is a tall one with its date.
- */
-.pw-dial-week {
-  --tick: rgb(255 255 255 / 0.28);
-  --half: calc(var(--day) / 2);
-
-  --d: max(var(--p) - var(--i), var(--i) - var(--p));
-
-  position: relative;
-  flex: 0 0 var(--week);
-  height: 6.25rem;
-  background: repeating-linear-gradient(
-      to right,
-      transparent 0 calc(var(--half) - 1px),
-      var(--tick) calc(var(--half) - 1px) calc(var(--half) + 1px),
-      transparent calc(var(--half) + 1px) var(--day)
-    )
-    0 2.5rem / 100% 1.25rem no-repeat;
-  cursor: pointer;
-  scroll-snap-align: center;
-}
-
-.pw-dial-week[data-state='past'] {
-  --tick: rgb(255 255 255 / 0.7);
-}
-
-/* The Sabbath ticks stand taller the nearer they come to the needle. */
-.pw-dial-tick {
-  position: absolute;
-  top: 1.5rem;
-  left: 50%;
-  width: 3px;
-  height: 2.25rem;
-  border-radius: 2px;
-  background: rgb(255 255 255 / 0.4);
-  translate: -50% 0;
-  transform-origin: 50% 100%;
-  scale: 1 calc(1 + max(0, 1 - var(--d)) * 0.45);
-}
-
-.pw-dial-week:is([data-state='past'], [data-state='current']) .pw-dial-tick {
-  background: #ffffff;
-}
-
-.pw-dial-label {
-  position: absolute;
-  top: 4.75rem;
-  left: 50%;
-  font-size: 0.8125rem;
+.pw-card-when {
+  padding: 0.7rem 1.25rem;
+  background: var(--pw-panel);
+  font-size: 0.875rem;
   font-weight: 700;
-  color: rgb(255 255 255 / 0.62);
-  white-space: nowrap;
-  translate: -50% 0;
-  transition: color 0.2s ease-out;
 }
 
-.pw-dial-week[data-on] .pw-dial-label {
+.pw-card[data-this] .pw-card-when {
+  background: var(--pw-red);
   color: #ffffff;
 }
 
-.pw-dial-flag {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  translate: calc(-100% - 0.6rem) 0;
+.pw-card-body {
+  flex: 1;
+  padding: 1.25rem 1.25rem 1.5rem;
 }
 
-.pw-dial-controls {
+.pw-card-date {
+  font-size: clamp(3.25rem, 2.5rem + 3vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.pw-card-month {
+  color: var(--pw-red);
+}
+
+.pw-card-place {
+  margin-top: 1rem !important;
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.pw-card-focus {
+  margin-top: 0.5rem !important;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+
+.pw-card-passage {
+  margin-top: 0.35rem !important;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--pw-muted);
+}
+
+.pw-card-foot {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.9rem 1.25rem 1.1rem;
+  border-top: 1px solid var(--pw-line);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--pw-muted);
+}
+
+.pw-card-progress {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--pw-line);
+}
+
+.pw-card-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--pw-red);
+}
+
+/* The whole series under the deck: tap a week to go to it. */
+.pw-strip {
+  display: grid;
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.pw-strip-week {
+  display: grid;
+  align-items: center;
+  height: 2.75rem;
+  cursor: pointer;
+}
+
+.pw-strip-mark {
+  height: 6px;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 0.25);
+  transition:
+    height 0.2s ease-out,
+    background-color 0.2s ease-out;
+}
+
+.pw-strip-week[data-state='past'] .pw-strip-mark {
+  background: rgb(255 255 255 / 0.6);
+}
+
+.pw-strip-week[data-state='this'] .pw-strip-mark {
+  background: var(--pw-red);
+}
+
+.pw-strip-week[data-on] .pw-strip-mark {
+  height: 18px;
+  background: #ffffff;
+}
+
+.pw-strip-week[data-on][data-state='this'] .pw-strip-mark {
+  background: var(--pw-red);
+  box-shadow: inset 0 0 0 2px #ffffff;
+}
+
+.pw-strip-ends {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: rgb(255 255 255 / 0.72);
+}
+
+.pw-journey-controls {
   display: flex;
   justify-content: center;
   gap: 0.5rem;
-  margin-top: 1rem;
+  margin-top: 1.5rem;
 }
 
-.pw-dial-button {
+.pw-journey-button {
   min-height: 2.75rem;
   padding: 0 1.1rem;
   border: 1.5px solid rgb(255 255 255 / 0.55);
@@ -1696,23 +1668,22 @@ html.header-over-media .pw-hero-stage {
   cursor: pointer;
   transition:
     background-color 0.18s ease-out,
-    color 0.18s ease-out,
-    opacity 0.18s ease-out;
+    color 0.18s ease-out;
 }
 
-.pw-dial-button:hover:not(:disabled) {
+.pw-journey-button:hover:not(:disabled) {
   background: #ffffff;
   color: var(--pw-navy);
 }
 
-.pw-dial-button:disabled {
+.pw-journey-button:disabled {
   opacity: 0.35;
   cursor: default;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pw-dial-label,
-  .pw-dial-button {
+  .pw-strip-mark,
+  .pw-journey-button {
     transition: none;
   }
 }

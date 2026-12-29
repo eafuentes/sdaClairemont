@@ -17,7 +17,7 @@ import type { HomePageBundle } from '@/sanity/lib/load'
  * as the opening, and Paper's white page with hairlines and framed photographs
  * for everything after it.
  *
- * The hero, the values, the stage wheel and the series dial run in the browser; the
+ * The hero, the values, the stage wheel and the series cards run in the browser; the
  * rest renders on the server, including which Acts passage is "this Sabbath".
  */
 export function PathwayHome({ page }: { page: HomePageBundle }) {

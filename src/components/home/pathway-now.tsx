@@ -4,15 +4,15 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useId, useState } from 'react'
 
-import { PathwayDial } from '@/components/home/pathway-dial'
+import { PathwayJourney } from '@/components/home/pathway-journey'
 import { ShiftName } from '@/components/home/shift-name'
 import { currentCampaign, weeklyPractice } from '@/content/discipleshift'
 
 /**
  * Pathway, chapter four: what is happening now, the quarter's series.
  *
- * The series name and title, then its thirteen Sabbaths as a dial you turn (see
- * PathwayDial), then the Tuesday practice, which opens one word at a time.
+ * The series name and title, then its thirteen Sabbaths as a deck of cards in
+ * depth (see PathwayJourney), then the Tuesday practice, which opens one word at a time.
  *
  * `sabbath` is the coming Sabbath, worked out on the server (the page is cached for
  * a minute, so "this Sabbath" is never a stale guess in the browser).
@@ -39,7 +39,7 @@ export function PathwayNow({ sabbath }: { sabbath: string }) {
         </div>
       </div>
 
-      <PathwayDial sabbath={sabbath} />
+      <PathwayJourney sabbath={sabbath} />
 
       <div className="pw-wrap pw-practice">
         <div>
