@@ -1,8 +1,8 @@
 /*
- * Homepage review designs. Paper and Ink & Brush share the card stack on phones
- * and let go of it at desktop width. The review switch sits above the dock.
+ * Homepage review designs. Paper and Poster share the card stack on phones and let
+ * go of it at desktop width. The review switch sits above the dock.
  *
- * Scoped under .home-paper and .home-ink so the Golden Hour theme, which restyles
+ * Scoped under .home-paper and .home-poster so the Golden Hour theme, which restyles
  * the older mobile stack, does not repaint this comparison.
  */
 
@@ -12,25 +12,21 @@
 
 html:not([data-home-design]) .home-slot-paper,
 html[data-home-design='paper'] .home-slot-paper,
-html[data-home-design='ink'] .home-slot-ink,
 html[data-home-design='poster'] .home-slot-poster,
 html[data-home-design='harbor'] .home-slot-poster,
 html[data-home-design='current'] .home-slot-current,
-html[data-home-design='daylight'] .home-slot-current,
 html[data-home-design='pathway'] .home-slot-pathway {
   display: block !important;
 }
 
 @layer components {
   .home-paper,
-  .home-ink,
   .home-poster {
     background: var(--color-paper);
     color: var(--color-ink);
   }
 
   .home-paper .stack-card-face,
-  .home-ink .stack-card-face,
   .home-poster .stack-card-face,
   :root[data-mobile-theme] .home-poster .stack-card-face {
     background: var(--color-paper);
@@ -43,9 +39,7 @@ html[data-home-design='pathway'] .home-slot-pathway {
   }
 
   .home-paper .home-chapter-message .stack-card-face,
-  .home-paper .home-chapter-mission .stack-card-face,
-  .home-ink .home-chapter-message .stack-card-face,
-  .home-ink .home-chapter-mission .stack-card-face {
+  .home-paper .home-chapter-mission .stack-card-face {
     background: var(--color-paper-warm);
   }
 
@@ -106,11 +100,9 @@ html:has(.home-design-switch) .theme-toggle {
 
 html:not([data-home-design]) .home-design-option[data-design='paper'],
 html[data-home-design='paper'] .home-design-option[data-design='paper'],
-html[data-home-design='ink'] .home-design-option[data-design='ink'],
 html[data-home-design='poster'] .home-design-option[data-design='poster'],
 html[data-home-design='harbor'] .home-design-option[data-design='harbor'],
 html[data-home-design='current'] .home-design-option[data-design='current'],
-html[data-home-design='daylight'] .home-design-option[data-design='daylight'],
 html[data-home-design='pathway'] .home-design-option[data-design='pathway'] {
   background: var(--color-ink);
   color: var(--color-paper);
@@ -118,15 +110,12 @@ html[data-home-design='pathway'] .home-design-option[data-design='pathway'] {
 
 /* The first card is the page, so it keeps a straight edge. The rest tear. */
 html[data-mobile-theme] .home-paper .home-chapter-vision .stack-card-face,
-html[data-mobile-theme] .home-ink .home-chapter-vision .stack-card-face,
-.home-paper .home-chapter-vision .stack-card-face,
-.home-ink .home-chapter-vision .stack-card-face {
+.home-paper .home-chapter-vision .stack-card-face {
   mask-image: none;
 }
 
 @media (min-width: 1024px) {
   .home-paper .stack-card,
-  .home-ink .stack-card,
   .home-poster .stack-card {
     position: relative;
     top: auto;
@@ -134,7 +123,6 @@ html[data-mobile-theme] .home-ink .home-chapter-vision .stack-card-face,
   }
 
   .home-paper .stack-card-face,
-  .home-ink .stack-card-face,
   .home-poster .stack-card-face {
     min-height: 0;
     transform: none;
@@ -142,7 +130,6 @@ html[data-mobile-theme] .home-ink .home-chapter-vision .stack-card-face,
   }
 
   .home-paper .stack-card-shade,
-  .home-ink .stack-card-shade,
   .home-poster .stack-card-shade {
     display: none;
   }
@@ -161,27 +148,24 @@ html[data-mobile-theme] .home-ink .home-chapter-vision .stack-card-face,
 
 @media (prefers-reduced-motion: reduce) {
   .home-paper .stack-card,
-  .home-ink .stack-card,
   .home-poster .stack-card {
     position: relative;
     top: auto;
   }
 
   .home-paper .stack-card-face,
-  .home-ink .stack-card-face,
   .home-poster .stack-card-face {
     transform: none !important;
   }
 
   .home-paper .stack-card-shade,
-  .home-ink .stack-card-shade,
   .home-poster .stack-card-shade {
     display: none;
   }
 }
 
 /*
- * Poster: the vision is one composition, in the Ink & Brush voice.
+ * Poster: the vision is one composition, in the hard ink voice.
  *
  * The 2819 technique: the black words are white type blended with `exclusion`
  * inside an isolated stage painted with the page colour. On paper they read as ink;
@@ -518,79 +502,6 @@ html[data-home-design='harbor']:has(.home-slot-poster) .ink-button-primary {
   color: var(--color-paper);
 }
 
-/*
- * Ink & Brush: the sermon-slide voice.
- *
- * The vision leads, large, with one red brush swipe under "disciples." Then the
- * times, then two ways in drawn as hard ink buttons (2px border, offset shadow —
- * the same mark as the value cards and the review switch, not the soft gradient
- * pills from the older site). The latest message stands beside the vision in an
- * ink frame, and the values band closes the hero instead of cutting through it.
- */
-.home-ink .home-ink-words {
-  position: relative;
-}
-
-.home-ink-title {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  margin-top: 0.85rem;
-  font-family: var(--font-display);
-  font-size: clamp(3rem, 14vw, 7.5rem);
-  font-weight: 600;
-  line-height: 0.9;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-  color: var(--color-ink);
-}
-
-.home-ink-title-accent {
-  position: relative;
-  color: var(--color-dawn);
-}
-
-.home-ink-brush {
-  position: absolute;
-  top: 0.92em;
-  right: -0.05em;
-  left: -0.03em;
-  height: 0.16em;
-}
-
-.home-ink-brush path {
-  stroke: var(--color-dawn);
-}
-
-.home-ink-brush .brush-stroke-main {
-  stroke-width: 0.075em;
-}
-
-.home-ink-brush .brush-stroke-bristle {
-  stroke-width: 0.014em;
-}
-
-.home-ink-gather {
-  margin-top: 2.25rem;
-}
-
-.home-ink-times {
-  margin-top: 0.35rem;
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  color: var(--color-ink);
-}
-
-.home-ink-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.85rem 1rem;
-  margin-top: 1.5rem;
-}
-
 .ink-button {
   display: inline-flex;
   align-items: center;
@@ -631,89 +542,9 @@ html[data-home-design='harbor']:has(.home-slot-poster) .ink-button-primary {
   color: var(--color-paper);
 }
 
-.home-ink-sermon {
-  margin-top: 2.25rem;
-  border: 2px solid var(--color-ink);
-  background: var(--color-paper);
-  box-shadow: 5px 5px 0 var(--color-ink);
-}
-
-.home-ink-sermon .sermon-frame-caption {
-  position: static;
-  gap: 0.15rem;
-  padding: 0.6rem 0.8rem 0.7rem;
-  border-top: 2px solid var(--color-ink);
-  background: var(--color-paper);
-  color: var(--color-dawn);
-}
-
-.home-ink-sermon .sermon-frame-caption > span:first-child {
-  font-family: var(--font-brush);
-  font-size: 1rem;
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  text-transform: none;
-}
-
-.home-ink-sermon .sermon-frame-title {
-  color: var(--color-ink);
-}
-
-.home-ink-gloss {
-  max-width: 36rem;
-  margin-top: 1.75rem;
-  font-family: var(--font-serif);
-  font-size: var(--text-body-lg);
-  line-height: 1.45;
-  color: var(--color-ink);
-}
-
 /* On a phone the card has no room for the band; the values get their own card next. */
-.home-ink-band {
-  display: none;
-}
 
-@media (min-width: 1024px) {
-  .home-ink .home-ink-vision {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(20rem, 30rem);
-    grid-template-rows: auto auto auto 1fr;
-    align-items: start;
-    column-gap: 4rem;
-    padding-top: 4.5rem;
-    padding-bottom: 4rem;
-  }
-
-  .home-ink-title {
-    font-size: clamp(5rem, 7.6vw, 8.25rem);
-  }
-
-  .home-ink-words,
-  .home-ink-gather,
-  .home-ink-actions,
-  .home-ink-gloss {
-    grid-column: 1;
-  }
-
-  .home-ink-gather {
-    margin-top: 3rem;
-  }
-
-  .home-ink-sermon {
-    grid-column: 2;
-    grid-row: 1 / span 4;
-    align-self: center;
-    margin-top: 0;
-    box-shadow: 8px 8px 0 var(--color-ink);
-  }
-
-  .home-ink-band {
-    display: block;
-  }
-}
-
-/* Ink header: the call to action takes the same hard ink mark as the hero buttons. */
-html[data-home-design='ink']:has(.home-ink) .site-header-cta,
+/* Poster header: the call to action takes the same hard ink mark as the hero buttons. */
 html[data-home-design='poster']:has(.home-poster) .site-header-cta,
 html[data-home-design='harbor']:has(.home-poster) .site-header-cta {
   border: 2px solid var(--color-ink);
@@ -740,7 +571,6 @@ html[data-home-design='harbor']:has(.home-poster) .site-header-cta {
   color: var(--color-ink) !important;
 }
 
-html[data-home-design='ink']:has(.home-ink) .site-header-cta:hover,
 html[data-home-design='poster']:has(.home-poster) .site-header-cta:hover,
 html[data-home-design='harbor']:has(.home-poster) .site-header-cta:hover {
   transform: translate(-1px, -1px);
@@ -750,7 +580,7 @@ html[data-home-design='harbor']:has(.home-poster) .site-header-cta:hover {
 /*
  * Photographs in the chapters. Each one says the chapter's words again without
  * words: the preacher beside the latest message, one picture per value, the church
- * gathered beside why we exist. Ink & Brush gives them the hard ink edge.
+ * gathered beside why we exist.
  */
 .home-message-photo,
 .home-mission-photo,
@@ -784,16 +614,6 @@ html[data-home-design='harbor']:has(.home-poster) .site-header-cta:hover {
 
 .home-value-photo {
   aspect-ratio: 1;
-}
-
-.home-ink .home-message-photo,
-.home-ink .home-mission-photo {
-  border: 2px solid var(--color-ink);
-  box-shadow: 5px 5px 0 var(--color-ink);
-}
-
-.home-ink .home-value-photo {
-  border: 2px solid var(--color-ink);
 }
 
 @media (min-width: 1024px) {
@@ -842,11 +662,6 @@ html[data-home-design='harbor']:has(.home-poster) .site-header-cta:hover {
   .home-value-photo {
     aspect-ratio: 4 / 3;
     margin-bottom: 1.25rem;
-  }
-
-  .home-ink .home-message-photo,
-  .home-ink .home-mission-photo {
-    box-shadow: 8px 8px 0 var(--color-ink);
   }
 }
 
@@ -970,346 +785,6 @@ html[data-home-design='harbor']:has(.home-poster) .site-header-cta:hover {
 }
 
 /*
- * Ink Sheet: the Ink & Brush menu. Hidden everywhere else; on the homepage set to
- * Ink & Brush, the header row of links and Give step aside for one MENU stamp.
- */
-.ink-sheet-trigger {
-  display: none;
-}
-
-html[data-home-design='ink']:has(.home-ink) .site-header-nav,
-html[data-home-design='ink']:has(.home-ink) .site-header-link {
-  display: none !important;
-}
-
-html[data-home-design='ink']:has(.home-ink) .ink-sheet-trigger {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  min-height: 2.5rem;
-  padding-inline: 1rem;
-  border: 2px solid var(--color-ink);
-  background: var(--color-paper);
-  box-shadow: 3px 3px 0 var(--color-ink);
-  font-family: var(--font-sans);
-  font-size: var(--text-eyebrow);
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-ink);
-  cursor: pointer;
-  transition:
-    transform var(--dur-instant, 120ms) ease-out,
-    box-shadow var(--dur-instant, 120ms) ease-out;
-}
-
-html[data-home-design='ink']:has(.home-ink) .ink-sheet-trigger:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 5px 5px 0 var(--color-ink);
-}
-
-.ink-sheet-trigger:focus-visible,
-.ink-sheet-close:focus-visible,
-.ink-sheet-word:focus-visible,
-.ink-sheet-link:focus-visible,
-.ink-sheet-give:focus-visible {
-  outline: 2px solid var(--color-dawn);
-  outline-offset: 4px;
-}
-
-.ink-sheet-trigger-bars {
-  display: grid;
-  gap: 4px;
-  width: 1.1rem;
-}
-
-.ink-sheet-trigger-bars > span {
-  height: 2px;
-  background: var(--color-ink);
-}
-
-.ink-sheet-trigger-bars > span:last-child {
-  width: 70%;
-  background: var(--color-dawn);
-}
-
-/* The sheet itself: full screen, paper, drops in like a slide. */
-.ink-sheet {
-  width: 100%;
-  max-width: none;
-  height: 100%;
-  max-height: none;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: var(--color-paper);
-  color: var(--color-ink);
-  overscroll-behavior: contain;
-}
-
-.ink-sheet::backdrop {
-  background: transparent;
-}
-
-.ink-sheet[open] {
-  animation: ink-sheet-in 360ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@keyframes ink-sheet-in {
-  from {
-    clip-path: inset(0 0 100% 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ink-sheet[open] {
-    animation: none;
-  }
-}
-
-.ink-sheet-inner {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  max-width: var(--container-page, 88rem);
-  min-height: 100%;
-  margin: 0 auto;
-  padding: 1.25rem 4rem 2rem;
-}
-
-.ink-sheet-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 3.5rem;
-  padding-bottom: 1rem;
-  border-bottom: 2px solid var(--color-ink);
-}
-
-.ink-sheet-close {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  min-height: 2.5rem;
-  padding-inline: 1rem;
-  border: 2px solid var(--color-ink);
-  background: var(--color-ink);
-  box-shadow: 3px 3px 0 var(--color-dawn);
-  font-family: var(--font-sans);
-  font-size: var(--text-eyebrow);
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-paper);
-  cursor: pointer;
-}
-
-.ink-sheet-body {
-  display: grid;
-  flex: 1;
-  grid-template-columns: minmax(0, 1fr) minmax(18rem, 26rem);
-  align-items: center;
-  gap: 4rem;
-  padding-block: 1.5rem;
-}
-
-.ink-sheet-words {
-  display: flex;
-  flex-direction: column;
-}
-
-.ink-sheet-word {
-  display: inline-flex;
-  align-items: center;
-  gap: 1.25rem;
-  padding-block: 0.1rem;
-  color: var(--color-ink);
-}
-
-.ink-sheet-index {
-  min-width: 2.25rem;
-  font-family: var(--font-sans);
-  font-size: var(--text-eyebrow);
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  color: var(--color-ink-muted);
-}
-
-.ink-sheet-label {
-  position: relative;
-  font-family: var(--font-display);
-  font-size: clamp(3.25rem, min(8vw, 11svh), 7rem);
-  font-weight: 600;
-  line-height: 0.98;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-  transition:
-    color 160ms ease-out,
-    transform 160ms ease-out;
-}
-
-/* The others step back (still 5.8:1, still links) so the pointed-at word reads as the slide title. */
-.ink-sheet-words:has(.ink-sheet-word[data-active])
-  .ink-sheet-word:not([data-active])
-  .ink-sheet-label {
-  color: color-mix(in srgb, var(--color-ink) 62%, var(--color-paper));
-}
-
-.ink-sheet-word[data-active] .ink-sheet-label {
-  transform: translateX(0.12em);
-}
-
-.ink-sheet-word[data-active] .ink-sheet-index {
-  color: var(--color-dawn);
-}
-
-.ink-sheet-brush {
-  position: absolute;
-  top: 0.86em;
-  right: -0.05em;
-  left: -0.04em;
-  height: 0.16em;
-}
-
-.ink-sheet-brush path {
-  stroke: var(--color-dawn);
-}
-
-.ink-sheet-brush .brush-stroke-main {
-  stroke-width: 0.075em;
-}
-
-.ink-sheet-brush .brush-stroke-bristle {
-  stroke-width: 0.014em;
-}
-
-.ink-sheet-panel {
-  align-self: center;
-}
-
-.ink-sheet-photo {
-  position: relative;
-  /* Sized by the screen's height so the times and the visit button stay on the sheet. */
-  height: min(19.5rem, 34svh);
-  overflow: hidden;
-  border: 2px solid var(--color-ink);
-  box-shadow: 8px 8px 0 var(--color-ink);
-  background: var(--color-paper-deep);
-  animation: ink-sheet-photo-in 240ms ease-out;
-}
-
-@keyframes ink-sheet-photo-in {
-  from {
-    opacity: 0;
-    transform: translate(6px, 6px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ink-sheet-photo {
-    animation: none;
-  }
-}
-
-.ink-sheet-intro {
-  margin-top: 1.25rem;
-  font-family: var(--font-serif);
-  font-size: var(--text-body-lg);
-  line-height: 1.4;
-  color: var(--color-ink);
-}
-
-.ink-sheet-links {
-  margin-top: 1rem;
-  border-top: 1px solid var(--color-rule);
-}
-
-.ink-sheet-link {
-  display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
-  padding-block: 0.5rem;
-  border-bottom: 1px solid var(--color-rule);
-  font-family: var(--font-sans);
-  font-size: var(--text-body-sm);
-  font-weight: 600;
-  color: var(--color-ink);
-}
-
-.ink-sheet-link:hover > span:first-child {
-  color: var(--color-dawn);
-}
-
-.ink-sheet-hint {
-  font-weight: 400;
-  color: var(--color-ink-soft);
-}
-
-.ink-sheet-foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem 2rem;
-  padding-top: 1.25rem;
-  border-top: 2px solid var(--color-ink);
-}
-
-.ink-sheet-times {
-  display: flex;
-  align-items: baseline;
-  gap: 1rem;
-  font-family: var(--font-display);
-  font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-.ink-sheet-times-label {
-  font-family: var(--font-sans);
-  font-size: var(--text-eyebrow);
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-ink-muted);
-}
-
-.ink-sheet-actions {
-  display: flex;
-  align-items: center;
-  gap: 1.75rem;
-}
-
-.ink-sheet-give {
-  font-family: var(--font-sans);
-  font-size: var(--text-eyebrow);
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-ink);
-  text-decoration: underline;
-  text-decoration-color: var(--color-dawn);
-  text-underline-offset: 6px;
-}
-
-/* Short laptop screens: the sub-pages keep their names and drop the hint line, so the foot stays in view. */
-@media (max-height: 780px) {
-  .ink-sheet-hint {
-    display: none;
-  }
-}
-
-/* Ministries has six pages: two columns keep its panel the same height as the others. */
-.ink-sheet-links:has(> li:nth-child(5)) {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 1.5rem;
-}
-
-/*
  * Poster and Harbor menu: the same voice as the poster's own labels ("SATURDAYS",
  * "LATEST MESSAGE") — small spaced capitals in ink, a red underline on hover and on
  * the open or current section. Colour is !important because the dusk-header rules in
@@ -1335,82 +810,6 @@ html[data-home-design='harbor']:has(.home-poster) .site-header-link:hover {
 html[data-home-design='poster']:has(.home-poster) .site-header-nav ul,
 html[data-home-design='harbor']:has(.home-poster) .site-header-nav ul {
   gap: 2.25rem;
-}
-
-/*
- * Daylight: Current, with its arrival in daylight. Only the hero changes; the scroll
- * scene stays mounted for Current and is hidden here. The header is held in its
- * paper state (--hero-lock 1) since nothing dark sits behind it.
- */
-.home-arrival-daylight {
-  display: none;
-}
-
-html[data-home-design='daylight'] .home-arrival-dusk {
-  display: none;
-}
-
-html[data-home-design='daylight'] .home-arrival-daylight {
-  display: block;
-}
-
-html[data-home-design='daylight'] {
-  --hero-lock: 1 !important;
-}
-
-.daylight-hero {
-  background: var(--color-paper);
-}
-
-/* The photograph as it was taken: no scrim, no tint. */
-.daylight-photo {
-  position: relative;
-  height: clamp(20rem, 52svh, 38rem);
-  overflow: hidden;
-  background: var(--color-paper-deep);
-}
-
-.daylight-photo img,
-.daylight-photo video {
-  object-position: 50% 62%;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .daylight-photo video {
-    display: none;
-  }
-}
-
-.daylight-band {
-  display: grid;
-  gap: 2rem;
-  padding-top: 2.25rem;
-  padding-bottom: 3rem;
-}
-
-.daylight-headline {
-  max-width: 16ch;
-  margin-top: 0.75rem;
-  font-family: var(--font-display);
-  font-size: clamp(2.75rem, 4.4vw, 5rem);
-  font-weight: 600;
-  line-height: 0.92;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
-  color: var(--color-ink);
-}
-
-@media (min-width: 1024px) {
-  .daylight-band {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    align-items: end;
-    column-gap: 4rem;
-  }
-
-  .daylight-gather {
-    padding-left: 2.5rem;
-    border-left: 1px solid var(--color-rule);
-  }
 }
 
 /*
@@ -1471,7 +870,7 @@ html[data-home-design='daylight'] {
 }
 
 /*
- * The core values as paper (Ink & Brush, Poster, Harbor).
+ * The core values as paper (Poster, Harbor).
  *
  * Phone: the shared swipe deck (immersive.css), with a body line and a note added
  * for the values. Desktop: one large sheet per value, stacking as you scroll.

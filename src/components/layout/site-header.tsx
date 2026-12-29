@@ -2,7 +2,6 @@ import Link from 'next/link'
 
 import { ThemeToggle } from '@/components/immersive/theme-toggle'
 import { Container } from '@/components/layout/container'
-import { InkSheet } from '@/components/layout/ink-sheet'
 import { PrimaryNav } from '@/components/layout/primary-nav'
 import type { SiteSettings } from '@/types/content'
 
@@ -58,7 +57,6 @@ export function SiteHeader({ settings }: SiteHeaderProps) {
             >
               Give
             </a>
-            <InkSheet givingUrl={settings.givingUrl} times={settings.serviceTimes} />
             <Link
               className="site-header-cta inline-flex min-h-10 items-center rounded-full bg-grad-cta px-5 font-sans text-body-sm font-medium text-paper transition-[background-image] duration-[var(--dur-instant)] ease-out hover:bg-grad-cta-hover"
               href="/visit"

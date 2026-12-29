@@ -14,7 +14,7 @@ const VALUE_TILES: readonly DeckTile[] = coreValues.map((value) => ({
 }))
 
 /**
- * The three core values as paper (Ink & Brush, Poster, Harbor).
+ * The three core values as paper (Poster, Harbor).
  *
  * On a phone, the same swipe deck as the "start here" cards: one value per card,
  * its photograph full bleed and its words over it, swiped or Next-ed through. One

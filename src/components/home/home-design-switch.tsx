@@ -15,19 +15,18 @@ import {
 
 const LABELS: Record<HomeDesign, string> = {
   paper: 'Paper',
-  ink: 'Ink & Brush',
   poster: 'Poster',
   harbor: 'Harbor',
   current: 'Current',
-  daylight: 'Daylight',
   pathway: 'Pathway',
 }
 
 /**
  * Review control for the homepage only.
  *
- * Paper, Ink & Brush, and Poster say the same thing in three of our own designs.
- * Current is the homepage as it stands. The selected look is styled from
+ * Paper and Poster say the same thing in two of our own designs, Harbor is Poster
+ * in a second palette, Current is the homepage as it stands, and Pathway is the
+ * pastors' DiscipleSHIFT brief. The selected look is styled from
  * `data-home-design` on <html>,
  * which the inline script set before paint, so this control holds no design state.
  */

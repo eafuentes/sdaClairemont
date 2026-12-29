@@ -8,19 +8,13 @@
 /**
  * `harbor` is not a layout. It is the Poster composition in a second palette (navy,
  * sand, sunset coral), there so the pastors can judge colour apart from layout.
- * `daylight` is Current with its arrival in daylight: the photograph without the
- * dark scrims, the words on white beneath it. Current stays as the baseline.
+ * Current stays as the baseline.
+ *
+ * Ink & Brush and Daylight were withdrawn from the review. The design_votes CHECK
+ * (supabase/migrations) still accepts them, because votes were cast for them; a new
+ * design must be added there as well as here.
  */
-/** Also listed in the design_votes CHECK (supabase/migrations): change both together. */
-export const HOME_DESIGNS = [
-  'paper',
-  'ink',
-  'poster',
-  'harbor',
-  'current',
-  'daylight',
-  'pathway',
-] as const
+export const HOME_DESIGNS = ['paper', 'poster', 'harbor', 'current', 'pathway'] as const
 export type HomeDesign = (typeof HOME_DESIGNS)[number]
 
 export const DEFAULT_HOME_DESIGN: HomeDesign = 'paper'

@@ -1,13 +1,10 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { BrushStroke } from '@/components/immersive/brush-stroke'
-import { Marquee } from '@/components/immersive/marquee'
 import { StackCard } from '@/components/immersive/stack-card'
 import { Container } from '@/components/layout/container'
 import { PosterHero } from '@/components/home/poster-home'
 import { ValuesDeck } from '@/components/home/values-deck'
-import { SermonFrame } from '@/components/home/sermon-frame'
 import { Button } from '@/components/ui/button'
 import { Eyebrow } from '@/components/ui/eyebrow'
 import { Icon } from '@/components/ui/icon'
@@ -25,7 +22,6 @@ import {
 } from '@/content/direction'
 import { sabbathSpeakerPortrait } from '@/content/home-page'
 import { formatPlainDate } from '@/lib/datetime'
-import { cn } from '@/lib/utils'
 import type { HomePageBundle } from '@/sanity/lib/load'
 
 const CHURCH_PHOTO = '/images/church-exterior-golden-hour.png'
@@ -39,27 +35,19 @@ const SANCTUARY_PHOTO = {
 } as const
 
 /**
- * The leadership homepage, in one of three designs.
+ * The leadership homepage, in one of two designs.
  *
  * Paper is the quiet editorial page: hairlines, the dawn tick, lots of white.
- * Ink is the same chapters with the sermon-slide voice: a brush underline, hard
- * borders, and the paper swipe. Poster sets the same words as one full-screen
+ * Poster sets the same words as one full-screen
  * composition, with the latest message playing inside the type.
  *
  * On a phone the chapters are the card stack. At desktop width the stack lets go
  * and the page reads as one document. The poster itself stays a poster.
  */
-export function DirectionHome({
-  page,
-  tone,
-}: {
-  page: HomePageBundle
-  tone: 'paper' | 'ink' | 'poster'
-}) {
-  const ink = tone === 'ink'
+export function DirectionHome({ page, tone }: { page: HomePageBundle; tone: 'paper' | 'poster' }) {
   const poster = tone === 'poster'
-  /* Ink & Brush and Poster (and Harbor) use the hard-shadow ink buttons all the way down. */
-  const inkButtons = ink || poster
+  /* Poster (and Harbor) use the hard-shadow ink buttons all the way down. */
+  const inkButtons = poster
   const id = (name: string) => `${tone}-${name}`
   const primary = page.settings.serviceTimes.filter((service) => service.isPrimary)
   const times = primary.length > 0 ? primary : page.settings.serviceTimes
@@ -67,60 +55,9 @@ export function DirectionHome({
   const [missionBefore = '', missionAfter = ''] = missionLine.split(missionAccent)
 
   return (
-    <div className={poster ? 'home-poster' : ink ? 'home-ink' : 'home-paper'}>
+    <div className={poster ? 'home-poster' : 'home-paper'}>
       {poster ? <PosterHero page={page} /> : null}
-      {ink ? (
-        <StackCard className="home-chapter home-chapter-vision" labelledBy={id('vision')}>
-          <Container className="home-chapter-inner home-ink-vision">
-            <div className="home-ink-words">
-              <Eyebrow>Our vision</Eyebrow>
-              <h1 aria-label={visionLine} className="home-ink-title" id={id('vision')}>
-                <span aria-hidden="true">To make true</span>
-                <span aria-hidden="true" className="home-ink-title-accent">
-                  disciples.
-                  <BrushStroke className="home-ink-brush" delay={0.2} />
-                </span>
-              </h1>
-            </div>
-
-            <div className="home-ink-gather">
-              <p className="font-sans text-eyebrow text-ink-muted uppercase">Saturdays</p>
-              <p className="home-ink-times">
-                {times.map((service, index) => (
-                  <span key={service.label}>
-                    {index > 0 ? <span className="text-dawn">{' // '}</span> : null}
-                    <span className="tabular">{service.startTime}</span>
-                  </span>
-                ))}
-              </p>
-              <p className="mt-1 font-sans text-body-sm text-ink-soft">
-                {times.map((service) => service.label).join(' · ')}
-              </p>
-            </div>
-
-            <div className="home-ink-actions">
-              <Link className="ink-button ink-button-primary" href="/visit">
-                Plan your visit
-              </Link>
-              <Link className="ink-button" href="/watch">
-                <span aria-hidden="true" className="text-dawn">
-                  ▶
-                </span>
-                Watch the message
-              </Link>
-            </div>
-
-            <SermonFrame className="home-ink-sermon" page={page} priority />
-
-            <p className="home-ink-gloss">{visionGloss}</p>
-          </Container>
-          <Marquee
-            className="home-ink-band border-y-2 border-ink bg-paper text-ink"
-            items={['Biblical truth', 'Authentic community', 'Generational discipleship']}
-          />
-        </StackCard>
-      ) : null}
-      {poster || ink ? null : (
+      {poster ? null : (
         <StackCard className="home-chapter home-chapter-vision" labelledBy={id('vision')}>
           <Container className="home-chapter-inner home-paper-vision">
             <div className="home-paper-words">
@@ -221,7 +158,6 @@ export function DirectionHome({
               >
                 {message.title}
               </h2>
-              {ink ? <BrushStroke className="mt-2 max-w-[12rem]" /> : null}
               <p className="mt-4 font-sans text-body text-ink-soft">
                 {message.speaker}
                 {message.date ? ` · ${formatPlainDate(message.date)}` : ''}
@@ -269,16 +205,7 @@ export function DirectionHome({
             </ul>
           )}
           <p className="mt-10 font-sans text-body-sm text-ink-muted uppercase">{valuesBanner}</p>
-          <p
-            className={cn(
-              'mt-4',
-              ink
-                ? 'font-brush text-[1.75rem] text-dawn'
-                : 'font-serif text-heading-3 text-ink italic',
-            )}
-          >
-            {valuesClose}
-          </p>
+          <p className="mt-4 font-serif text-heading-3 text-ink italic">{valuesClose}</p>
         </Container>
       </StackCard>
 
@@ -303,11 +230,7 @@ export function DirectionHome({
               <span className="text-dawn">{missionAccent}</span>
               {missionAfter}
             </h2>
-            {ink ? (
-              <BrushStroke className="mt-3 max-w-xs" />
-            ) : (
-              <Rule className="mt-8 max-w-sm" mark />
-            )}
+            <Rule className="mt-8 max-w-sm" mark />
             <blockquote className="mt-8 max-w-measure">
               <p className="font-serif text-body-lg text-ink italic">{commissionLine}</p>
               <footer className="mt-3 font-sans text-eyebrow text-ink-muted uppercase">

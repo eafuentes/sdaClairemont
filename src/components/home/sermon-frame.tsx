@@ -9,7 +9,7 @@ import type { HomePageBundle } from '@/sanity/lib/load'
 /**
  * The latest message as a frame you can press.
  *
- * The poster sits this in the type. Ink & Brush sits it beside the vision.
+ * The poster sits this in the type.
  * Either way the sermon plays here, and YouTube is not contacted until the press.
  */
 export function SermonFrame({

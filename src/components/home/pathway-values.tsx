@@ -21,7 +21,7 @@ type Leaving = { index: number; dir: 'left' | 'right' }
  * showing. Each is a photograph of the church with the kit's illustration pinned to
  * its corner: the people, and the picture the brief gives the value. Slide the top
  * sheet sideways and it leaves, then slips back under the stack, and the next one
- * lifts into place. Next does the same, as on Ink & Brush's deck, and the names
+ * lifts into place. Next does the same, as on Poster's values deck, and the names
  * beside the stack are tabs, so the gesture is never the only way in.
  *
  * The stack is a CSS grid with every sheet in the same cell, so it is as tall as the
