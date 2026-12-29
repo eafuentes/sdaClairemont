@@ -5,7 +5,9 @@ import { PathwayHero } from '@/components/home/pathway-hero'
 import { PathwayNow } from '@/components/home/pathway-now'
 import { PathwaySteps } from '@/components/home/pathway-steps'
 import { PathwayValues } from '@/components/home/pathway-values'
+import { appEnv } from '@/env'
 import { getUpcomingSabbath } from '@/lib/sabbath'
+import { sabbathMorning } from '@/lib/sabbath-calendar'
 import type { HomePageBundle } from '@/sanity/lib/load'
 
 /**
@@ -54,7 +56,11 @@ export function PathwayHome({ page }: { page: HomePageBundle }) {
 
       <PathwaySteps />
 
-      <PathwayNow sabbath={getUpcomingSabbath()} />
+      <PathwayNow
+        morning={sabbathMorning(settings)}
+        sabbath={getUpcomingSabbath()}
+        siteUrl={appEnv().NEXT_PUBLIC_SITE_URL}
+      />
 
       <section aria-labelledby="pw-visit" className="pw-visit">
         <div className="pw-wrap pw-visit-grid">

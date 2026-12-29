@@ -3,6 +3,7 @@
 import { useEffect, useEffectEvent, useId, useRef, useState } from 'react'
 
 import { currentCampaign } from '@/content/discipleshift'
+import { googleCalendarUrl, type SabbathMorning } from '@/lib/sabbath-calendar'
 
 const WEEKS = currentCampaign.weeks
 const LAST = WEEKS.length - 1
@@ -40,10 +41,19 @@ const clampWeek = (value: number) => Math.min(LAST, Math.max(0, value))
  * is in front, with fractions in between, so the cards follow a finger exactly.
  *
  * The page only gives up a gesture that is clearly sideways, so scrolling down past
- * the deck on a phone works as it always does. `sabbath` is the coming Sabbath,
- * worked out on the server.
+ * the deck on a phone works as it always does. The card in front can go into a
+ * calendar, one Sabbath or the whole series, with its reminders (see
+ * lib/sabbath-calendar). `sabbath` is the coming Sabbath, worked out on the server.
  */
-export function PathwayJourney({ sabbath }: { sabbath: string }) {
+export function PathwayJourney({
+  sabbath,
+  morning,
+  siteUrl,
+}: {
+  sabbath: string
+  morning: SabbathMorning
+  siteUrl: string
+}) {
   const base = useId()
   const stageRef = useRef<HTMLDivElement>(null)
 
@@ -54,6 +64,8 @@ export function PathwayJourney({ sabbath }: { sabbath: string }) {
   const home = current >= 0 ? current : before ? 0 : LAST
 
   const [active, setActive] = useState(home)
+  /** Which card's calendar choices are open; they close as soon as the deck moves. */
+  const [menu, setMenu] = useState<number | null>(null)
   const activeRef = useRef(home)
   const position = useRef(home)
   const frame = useRef(0)
@@ -91,6 +103,7 @@ export function PathwayJourney({ sabbath }: { sabbath: string }) {
   /** Glides the deck to Sabbath `index`, easing out, or jumps there with reduced motion. */
   function goTo(index: number) {
     stop()
+    setMenu(null)
     const target = clampWeek(index)
     const from = position.current
     if (reduced() || from === target) {
@@ -162,11 +175,20 @@ export function PathwayJourney({ sabbath }: { sabbath: string }) {
 
   function onClick(event: React.MouseEvent<HTMLDivElement>) {
     if (drag.current.moved) return
-    const card = (event.target as HTMLElement).closest<HTMLElement>('[data-index]')
-    if (card) goTo(Number(card.dataset.index))
+    const target = event.target as HTMLElement
+    if (target.closest('a, button')) return
+    const card = target.closest<HTMLElement>('[data-index]')
+    if (card && Number(card.dataset.index) !== activeRef.current) goTo(Number(card.dataset.index))
   }
 
   function onKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+    if (event.key === 'Escape' && menu !== null) {
+      setMenu(null)
+      stageRef.current?.querySelector<HTMLElement>('.pw-card[data-on] .pw-cal-toggle')?.focus()
+      return
+    }
+    // Keys pressed inside the card (on its calendar choices) belong to those controls.
+    if (event.target !== event.currentTarget) return
     const keys: Record<string, number> = {
       ArrowRight: active + 1,
       ArrowLeft: active - 1,
@@ -258,13 +280,57 @@ export function PathwayJourney({ sabbath }: { sabbath: string }) {
                   <p className="pw-card-focus">{week.focus}</p>
                   <p className="pw-card-passage">{week.passage}</p>
                 </div>
-                <div aria-hidden="true" className="pw-card-foot">
-                  <span>
-                    Sabbath {index + 1} of {WEEKS.length}
-                  </span>
-                  <span className="pw-card-progress">
+                <div className="pw-card-foot">
+                  <div className="pw-card-foot-row">
+                    <span aria-hidden="true">
+                      Sabbath {index + 1} of {WEEKS.length}
+                    </span>
+                    <button
+                      aria-controls={`${base}-cal-${index}`}
+                      aria-expanded={menu === index && index === active}
+                      className="pw-cal-toggle"
+                      onClick={() => setMenu(menu === index ? null : index)}
+                      tabIndex={index === active ? 0 : -1}
+                      type="button"
+                    >
+                      Add to calendar
+                    </button>
+                  </div>
+                  <span aria-hidden="true" className="pw-card-progress">
                     <span style={{ width: `${((index + 1) / WEEKS.length) * 100}%` }} />
                   </span>
+                  <div
+                    className="pw-cal-menu"
+                    hidden={!(menu === index && index === active)}
+                    id={`${base}-cal-${index}`}
+                  >
+                    <p className="pw-cal-note">
+                      With a reminder the evening before, and an hour before Sabbath School.
+                    </p>
+                    <a className="pw-cal-option" href={`/calendar/${week.date}.ics`}>
+                      Apple Calendar or Outlook
+                    </a>
+                    <a
+                      className="pw-cal-option"
+                      href={googleCalendarUrl(
+                        {
+                          week,
+                          number: index + 1,
+                          of: WEEKS.length,
+                          series: currentCampaign.title,
+                        },
+                        morning,
+                        siteUrl,
+                      )}
+                      rel="noreferrer noopener"
+                      target="_blank"
+                    >
+                      Google Calendar<span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                    <a className="pw-cal-option" href="/calendar/series.ics">
+                      All {WEEKS.length} Sabbaths of the series
+                    </a>
+                  </div>
                 </div>
               </div>
             )

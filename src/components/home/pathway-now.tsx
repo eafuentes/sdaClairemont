@@ -7,6 +7,7 @@ import { useId, useState } from 'react'
 import { PathwayJourney } from '@/components/home/pathway-journey'
 import { ShiftName } from '@/components/home/shift-name'
 import { currentCampaign, weeklyPractice } from '@/content/discipleshift'
+import type { SabbathMorning } from '@/lib/sabbath-calendar'
 
 /**
  * Pathway, chapter four: what is happening now, the quarter's series.
@@ -17,7 +18,15 @@ import { currentCampaign, weeklyPractice } from '@/content/discipleshift'
  * `sabbath` is the coming Sabbath, worked out on the server (the page is cached for
  * a minute, so "this Sabbath" is never a stale guess in the browser).
  */
-export function PathwayNow({ sabbath }: { sabbath: string }) {
+export function PathwayNow({
+  sabbath,
+  morning,
+  siteUrl,
+}: {
+  sabbath: string
+  morning: SabbathMorning
+  siteUrl: string
+}) {
   const base = useId()
   const [open, setOpen] = useState(0)
 
@@ -39,7 +48,7 @@ export function PathwayNow({ sabbath }: { sabbath: string }) {
         </div>
       </div>
 
-      <PathwayJourney sabbath={sabbath} />
+      <PathwayJourney morning={morning} sabbath={sabbath} siteUrl={siteUrl} />
 
       <div className="pw-wrap pw-practice">
         <div>
