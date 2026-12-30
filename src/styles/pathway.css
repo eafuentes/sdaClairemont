@@ -66,6 +66,519 @@ html[data-home-design='pathway'] .site-header-cta {
   font-weight: 700;
 }
 
+/* --- The site's navigation, on the Pathway homepage ------------------------- */
+
+/*
+ * The header drawer (desktop) and the menu (phones) become a route: each page is a
+ * stop on one line, the way the pathway is drawn. On a desktop, pointing at a page
+ * draws the line in red from the first stop to it, one stop at a time. On a phone the
+ * line draws itself down the menu as it opens.
+ *
+ * Scoped with `:has(.home-pathway)`, so it is the homepage only: inner pages keep the
+ * site's own navigation until a design is chosen. Everything below is the kit's
+ * navy, red, white and greys, in Arial; the dock and the times sheet lose the Ink &
+ * Brush hard shadows and the liquid edge.
+ */
+html[data-home-design='pathway']:has(.home-pathway) {
+  --im-bg: #ffffff;
+  --im-fg: #14283b;
+  --im-muted: #52616d;
+  --im-rule: #d9e0e3;
+  --im-accent: #d72932;
+  --pw-route-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Desktop: the drawer. */
+
+html[data-home-design='pathway']:has(.home-pathway)
+  :is(.nav-drawer-label, .nav-drawer-wipe, .nav-drawer-current, .nav-drawer-arrow) {
+  display: none;
+}
+
+html[data-home-design='pathway']:has(.home-pathway) .nav-drawer-lead {
+  max-width: 17ch;
+  margin-top: 0.25rem;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(1.75rem, 1rem + 1.2vw, 2.375rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  color: #14283b;
+}
+
+html[data-home-design='pathway']:has(.home-pathway) .nav-drawer-list {
+  border: 0;
+}
+
+html[data-home-design='pathway']:has(.home-pathway) .nav-drawer-row {
+  position: relative;
+  border: 0;
+}
+
+html[data-home-design='pathway']:has(.home-pathway) .nav-drawer-link {
+  min-height: 3.75rem;
+  align-items: center;
+  /* The stop grows past the row's edge when it fills. */
+  overflow: visible;
+  padding-left: 2.75rem;
+}
+
+/* The line, grey, from the first stop to the last. */
+html[data-home-design='pathway']:has(.home-pathway) .nav-drawer-row::before,
+html[data-home-design='pathway']:has(.home-pathway) .nav-drawer-link::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: calc(0.5rem - 1px);
+  width: 2px;
+  background: #d9e0e3;
+}
+
+/* The same line in red, drawn as far as the page being pointed at. */
+html[data-home-design='pathway']:has(.home-pathway) .nav-drawer-link::before {
+  z-index: 1;
+  background: #d72932;
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 160ms ease-in;
+}
+
+html[data-home-design='pathway']:has(.home-pathway) .nav-drawer-row:first-child::before,
+html[data-home-design='pathway']:has(.home-pathway)
+  .nav-drawer-row:first-child
+  .nav-drawer-link::before {
+  top: 50%;
+}
+
+html[data-home-design='pathway']:has(.home-pathway) .nav-drawer-row:last-child::before,
+html[data-home-design='pathway']:has(.home-pathway)
+  .nav-drawer-row:last-child
+  .nav-drawer-link::before {
+  bottom: 50%;
+}
+
+/* The stop. */
+html[data-home-design='pathway']:has(.home-pathway) .nav-drawer-link::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  z-index: 2;
+  width: 1rem;
+  height: 1rem;
+  margin-top: -0.5rem;
+  border: 2px solid #14283b;
+  border-radius: 50%;
+  background: #ffffff;
+  transition:
+    background-color 160ms ease-in,
+    border-color 160ms ease-in,
+    transform 160ms ease-in;
+}
+
+/* Every stop before the one pointed at: the line runs through it, red. */
+html[data-home-design='pathway']:has(.home-pathway)
+  .nav-drawer-row:has(~ .nav-drawer-row .nav-drawer-link:is(:hover, :focus-visible))
+  .nav-drawer-link::before {
+  transform: scaleY(1);
+  transition: transform 90ms linear calc(var(--i, 0) * 90ms);
+}
+
+html[data-home-design='pathway']:has(.home-pathway)
+  .nav-drawer-row:has(~ .nav-drawer-row .nav-drawer-link:is(:hover, :focus-visible))
+  .nav-drawer-link::after {
+  border-color: #d72932;
+  transition-delay: calc(var(--i, 0) * 90ms + 45ms);
+}
+
+/* The stop pointed at: the line arrives, and the stop fills. */
+html[data-home-design='pathway']:has(.home-pathway)
+  .nav-drawer-row:not(:first-child, :last-child)
+  .nav-drawer-link:is(:hover, :focus-visible)::before {
+  transform: scaleY(0.5);
+  transition: transform 45ms linear calc(var(--i, 0) * 90ms);
+}
+
+html[data-home-design='pathway']:has(.home-pathway)
+  .nav-drawer-row:last-child:not(:first-child)
+  .nav-drawer-link:is(:hover, :focus-visible)::before {
+  transform: scaleY(1);
+  transition: transform 45ms linear calc(var(--i, 0) * 90ms);
+}
+
+html[data-home-design='pathway']:has(.home-pathway)
+  .nav-drawer-link:is(:hover, :focus-visible, [aria-current='page'])::after {
+  border-color: #d72932;
+  background: #d72932;
+  transform: scale(1.25);
+  transition:
+    background-color 200ms var(--pw-route-ease) calc(var(--i, 0) * 90ms + 40ms),
+    border-color 200ms var(--pw-route-ease) calc(var(--i, 0) * 90ms + 40ms),
+    transform 360ms var(--pw-route-ease) calc(var(--i, 0) * 90ms + 40ms);
+}
+
+html[data-home-design='pathway']:has(.home-pathway) .nav-drawer-name {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: #14283b;
+}
+
+html[data-home-design='pathway']:has(.home-pathway)
+  .nav-drawer-link:is(:hover, :focus-visible)
+  .nav-drawer-name {
+  color: #d72932;
+}
+
+html[data-home-design='pathway']:has(.home-pathway) .nav-drawer-hint,
+html[data-home-design='pathway']:has(.home-pathway)
+  .nav-drawer-link:is(:hover, :focus-visible)
+  .nav-drawer-hint {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #52616d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-home-design='pathway']:has(.home-pathway) .nav-drawer-link::before,
+  html[data-home-design='pathway']:has(.home-pathway) .nav-drawer-link::after {
+    transition: none !important;
+  }
+}
+
+/* Phones: the dock, the times sheet and the menu. */
+
+@media (max-width: 1023.98px) {
+  html[data-home-design='pathway']:has(.home-pathway) .mobile-dock {
+    border: 1px solid #d9e0e3;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #14283b;
+    box-shadow: 0 10px 28px rgb(20 40 59 / 0.16);
+    transform: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  html[data-home-design='pathway']:has(.home-pathway) .mobile-dock-item {
+    border-radius: 4px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+
+  html[data-home-design='pathway']:has(.home-pathway) .mobile-dock-item[aria-current='page'] {
+    background: none;
+    color: #d72932;
+  }
+
+  html[data-home-design='pathway']:has(.home-pathway) .mobile-dock-orb {
+    border: 0;
+    border-radius: 6px;
+    background: #d72932;
+    color: #ffffff;
+    box-shadow: 0 10px 28px rgb(20 40 59 / 0.16);
+  }
+
+  html[data-home-design='pathway']:has(.home-pathway) .mobile-dock-orb-glyph > span {
+    width: 20px;
+    transform: none;
+  }
+
+  /* The times sheet: a plain white sheet with the kit's buttons. */
+  html[data-home-design='pathway']:has(.home-pathway) .times-sheet-edge {
+    display: none;
+  }
+
+  html[data-home-design='pathway']:has(.home-pathway) .times-sheet-body {
+    padding-top: 1.5rem;
+    border-radius: 8px 8px 0 0;
+  }
+
+  html[data-home-design='pathway']:has(.home-pathway) .times-sheet .immersive-kicker {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  html[data-home-design='pathway']:has(.home-pathway) #times-sheet-title {
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-transform: none;
+  }
+
+  html[data-home-design='pathway']:has(.home-pathway) .times-sheet .immersive-accent-word {
+    color: inherit;
+  }
+
+  html[data-home-design='pathway']:has(.home-pathway) .times-sheet .immersive-button {
+    border: 2px solid #14283b;
+    border-radius: 4px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 700;
+    box-shadow: none;
+  }
+
+  html[data-home-design='pathway']:has(.home-pathway) .times-sheet .immersive-button-primary {
+    border-color: #d72932;
+    background: #d72932;
+    color: #ffffff;
+  }
+
+  html[data-home-design='pathway']:has(.home-pathway) .times-sheet .immersive-button-primary svg {
+    display: none;
+  }
+
+  /* The menu: navy, with the sections as stops on one white line. */
+  html[data-home-design='pathway']:has(.home-pathway) .portal-menu {
+    --im-fg: #ffffff;
+    --im-muted: rgb(255 255 255 / 0.74);
+    --im-rule: rgb(255 255 255 / 0.2);
+    --im-accent: #ffffff;
+    background: #14283b;
+    color: #ffffff;
+  }
+
+  html[data-home-design='pathway']:has(.home-pathway) .portal-menu[open] {
+    animation: pw-menu-open 520ms var(--pw-route-ease) both;
+  }
+
+  html[data-home-design='pathway']:has(.home-pathway) .portal-menu[data-closing] {
+    animation: pw-menu-close 240ms ease-in both;
+  }
+
+  html[data-home-design='pathway']:has(.home-pathway) .portal-menu-inner > div:first-child > p {
+    font-weight: 700;
+  }
+
+  html[data-home-design='pathway']:has(.home-pathway) .portal-menu-index {
+    display: none;
+  }
+
+  html[data-home-design='pathway']:has(.home-pathway) .portal-menu-item {
+    position: relative;
+    padding: 0 0 0.75rem 2.25rem;
+    border: 0;
+  }
+
+  html[data-home-design='pathway']:has(.home-pathway) .portal-menu[open] .portal-menu-item {
+    animation: none;
+  }
+
+  /* The line, one length per section, drawn down in turn as the menu opens. */
+  html[data-home-design='pathway']:has(.home-pathway) .portal-menu-item::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    left: calc(0.5rem - 1px);
+    width: 2px;
+    background: rgb(255 255 255 / 0.32);
+    transform-origin: top;
+  }
+
+  /*
+   * The route starts where the visitor is: a red stop above Visit, as on a map. The
+   * words are drawn by CSS and kept from screen readers (`/ ''`); the menu already
+   * says where it leads.
+   */
+  html[data-home-design='pathway']:has(.home-pathway) .portal-menu nav > ul {
+    position: relative;
+    padding-top: 3rem;
+  }
+
+  html[data-home-design='pathway']:has(.home-pathway) .portal-menu nav > ul::before {
+    content: 'You are here' / '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    height: 2.5rem;
+    align-items: center;
+    padding-left: 2.25rem;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: #ffffff;
+    background: radial-gradient(circle at 0.5rem 50%, #d72932 0.45rem, transparent 0.5rem) no-repeat;
+  }
+
+  html[data-home-design='pathway']:has(.home-pathway) .portal-menu nav > ul::after {
+    content: '';
+    position: absolute;
+    top: 1.75rem;
+    left: calc(0.5rem - 1px);
+    width: 2px;
+    height: 1.25rem;
+    background: rgb(255 255 255 / 0.32);
+    transform-origin: top;
+  }
+
+  /* Ends at the last page's stop: half its row, plus the section's bottom padding. */
+  html[data-home-design='pathway']:has(.home-pathway) .portal-menu-item:last-child::before {
+    bottom: 2.125rem;
+  }
+
+  /* The section's stop. */
+  html[data-home-design='pathway']:has(.home-pathway) .portal-menu-item::after {
+    content: '';
+    position: absolute;
+    top: 1.75rem;
+    left: 0;
+    width: 1rem;
+    height: 1rem;
+    margin-top: -0.5rem;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    background: #14283b;
+  }
+
+  html[data-home-design='pathway']:has(.home-pathway) .portal-menu-item:has(:active)::after,
+  html[data-home-design='pathway']:has(.home-pathway)
+    .portal-menu-item:has(> .portal-menu-link[aria-current='page'])::after {
+    border-color: #d72932;
+    background: #d72932;
+  }
+
+  html[data-home-design='pathway']:has(.home-pathway) .portal-menu-link {
+    min-height: 3.5rem;
+    align-items: center;
+    padding-top: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: clamp(1.875rem, 8.5vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    text-transform: none;
+  }
+
+  html[data-home-design='pathway']:has(.home-pathway) .portal-menu-children {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0;
+    margin-top: 0;
+  }
+
+  html[data-home-design='pathway']:has(.home-pathway) .portal-menu-children > li {
+    position: relative;
+  }
+
+  /* A page's stop, smaller, on the same line. */
+  html[data-home-design='pathway']:has(.home-pathway) .portal-menu-children > li::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -2rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-top: -0.25rem;
+    border-radius: 50%;
+    background: #ffffff;
+  }
+
+  html[data-home-design='pathway']:has(.home-pathway)
+    .portal-menu-children
+    > li:is(:has(:active), :has([aria-current='page']))::before {
+    background: #d72932;
+    transform: scale(1.6);
+  }
+
+  html[data-home-design='pathway']:has(.home-pathway) .portal-menu-chip {
+    width: 100%;
+    min-height: 2.75rem;
+    padding-inline: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.0625rem;
+    color: rgb(255 255 255 / 0.86);
+  }
+
+  html[data-home-design='pathway']:has(.home-pathway) .portal-menu-chip[aria-current='page'] {
+    background: none;
+    color: #ffffff;
+    font-weight: 700;
+  }
+
+  html[data-home-design='pathway']:has(.home-pathway) .portal-menu-foot {
+    border-top: 1px solid rgb(255 255 255 / 0.2);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-home-design='pathway']:has(.home-pathway)
+      .portal-menu[open]
+      .portal-menu-item::before {
+      animation: pw-line-draw 180ms linear both;
+      animation-delay: calc(var(--i, 0) * 180ms + 160ms);
+    }
+
+    html[data-home-design='pathway']:has(.home-pathway) .portal-menu[open] nav > ul::before {
+      animation: pw-stop-words 360ms var(--pw-route-ease) 60ms both;
+    }
+
+    html[data-home-design='pathway']:has(.home-pathway) .portal-menu[open] nav > ul::after {
+      animation: pw-line-draw 100ms linear 120ms both;
+    }
+
+    html[data-home-design='pathway']:has(.home-pathway) .portal-menu[open] .portal-menu-item::after,
+    html[data-home-design='pathway']:has(.home-pathway)
+      .portal-menu[open]
+      .portal-menu-children
+      > li::before {
+      animation: pw-stop-in 320ms var(--pw-route-ease) both;
+      animation-delay: calc(var(--i, 0) * 180ms + 160ms);
+    }
+
+    html[data-home-design='pathway']:has(.home-pathway) .portal-menu[open] .portal-menu-item > * {
+      animation: pw-stop-words 420ms var(--pw-route-ease) both;
+      animation-delay: calc(var(--i, 0) * 180ms + 200ms);
+    }
+  }
+}
+
+@keyframes pw-menu-open {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes pw-menu-close {
+  from {
+    clip-path: inset(0);
+  }
+
+  to {
+    clip-path: inset(100% 0 0 0);
+  }
+}
+
+@keyframes pw-line-draw {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes pw-stop-in {
+  from {
+    transform: scale(0);
+  }
+}
+
+@keyframes pw-stop-words {
+  from {
+    opacity: 0;
+    transform: translateX(-0.5rem);
+  }
+}
+
 .home-pathway {
   --pw-navy: #14283b;
   --pw-red: #d72932;

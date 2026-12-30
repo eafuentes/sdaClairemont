@@ -138,7 +138,7 @@ export function PrimaryNav() {
           <m.div
             animate={{ opacity: 1, y: 0 }}
             aria-label={`${openSection.label} pages`}
-            className="absolute inset-x-0 top-full z-30 border-b border-rule bg-paper"
+            className="nav-drawer absolute inset-x-0 top-full z-30 border-b border-rule bg-paper"
             exit={{ opacity: 0, y: prefersReducedMotion ? 0 : -8 }}
             id={drawerId}
             initial={{ opacity: 0, y: prefersReducedMotion ? 0 : -12 }}
@@ -160,21 +160,22 @@ export function PrimaryNav() {
                   }}
                 >
                   <div className="col-span-5">
-                    <p className="font-sans text-eyebrow text-ink-muted uppercase">
+                    <p className="nav-drawer-label font-sans text-eyebrow text-ink-muted uppercase">
                       {openSection.label}
                     </p>
-                    <p className="mt-3 max-w-measure font-display text-heading-2 text-ink">
+                    <p className="nav-drawer-lead mt-3 max-w-measure font-display text-heading-2 text-ink">
                       {openSection.intro}
                     </p>
                   </div>
 
-                  <ul className="col-span-6 col-start-7 border-y border-rule">
-                    {openSection.links.map((link) => (
+                  <ul className="nav-drawer-list col-span-6 col-start-7 border-y border-rule">
+                    {openSection.links.map((link, index) => (
                       <NavDrawerLink
                         current={
                           pathname === link.href ||
                           (link.href !== openSection.href && pathname.startsWith(`${link.href}/`))
                         }
+                        index={index}
                         key={`${link.href}-${link.label}`}
                         link={link}
                       />
@@ -194,13 +195,27 @@ export function PrimaryNav() {
  * One destination in the drawer. Hover (and focus) wipes the brand gradient
  * across the row from the left; type inverts to paper. The cursor is a pointer
  * so the row reads as a hit target, not a line of type.
+ *
+ * The `nav-drawer-*` classes are hooks for the Pathway homepage, which draws the
+ * same list as stops on a line (pathway.css); `--i` is the row's place on it.
  */
-function NavDrawerLink({ link, current }: { link: NavLinkItem; current: boolean }) {
+function NavDrawerLink({
+  link,
+  current,
+  index,
+}: {
+  link: NavLinkItem
+  current: boolean
+  index: number
+}) {
   return (
-    <li className="border-b border-rule last:border-b-0">
+    <li
+      className="nav-drawer-row border-b border-rule last:border-b-0"
+      style={{ '--i': index } as React.CSSProperties}
+    >
       <Link
         aria-current={current ? 'page' : undefined}
-        className="group relative flex min-h-12 cursor-pointer items-baseline justify-between gap-6 overflow-hidden px-4 py-3.5"
+        className="nav-drawer-link group relative flex min-h-12 cursor-pointer items-baseline justify-between gap-6 overflow-hidden px-4 py-3.5"
         href={link.href}
         rel={link.external ? 'noreferrer noopener' : undefined}
         target={link.external ? '_blank' : undefined}
@@ -208,6 +223,7 @@ function NavDrawerLink({ link, current }: { link: NavLinkItem; current: boolean 
         <span
           aria-hidden="true"
           className={cn(
+            'nav-drawer-wipe',
             brandGradient.horizon,
             'pointer-events-none absolute inset-0 origin-left scale-x-0 transition-transform duration-[var(--dur-quick)] ease-out',
             'group-hover:scale-x-100 group-focus-visible:scale-x-100',
@@ -216,13 +232,13 @@ function NavDrawerLink({ link, current }: { link: NavLinkItem; current: boolean 
         {current ? (
           <span
             aria-hidden="true"
-            className="absolute inset-y-0 left-0 z-10 w-0.5 bg-dawn transition-colors duration-[var(--dur-quick)] ease-out group-hover:bg-paper group-focus-visible:bg-paper"
+            className="nav-drawer-current absolute inset-y-0 left-0 z-10 w-0.5 bg-dawn transition-colors duration-[var(--dur-quick)] ease-out group-hover:bg-paper group-focus-visible:bg-paper"
           />
         ) : null}
 
         <span
           className={cn(
-            'relative font-display text-heading-3 transition-colors duration-[var(--dur-quick)] ease-out',
+            'nav-drawer-name relative font-display text-heading-3 transition-colors duration-[var(--dur-quick)] ease-out',
             'group-hover:text-paper group-focus-visible:text-paper',
             current ? 'text-ink' : 'text-ink-soft',
           )}
@@ -230,11 +246,11 @@ function NavDrawerLink({ link, current }: { link: NavLinkItem; current: boolean 
           {link.label}
         </span>
 
-        <span className="relative hidden items-baseline gap-3 xl:flex">
+        <span className="nav-drawer-aside relative hidden items-baseline gap-3 xl:flex">
           {link.hint ? (
             <span
               className={cn(
-                'max-w-[22ch] text-right font-sans text-body-sm text-ink-muted transition-colors duration-[var(--dur-quick)] ease-out',
+                'nav-drawer-hint max-w-[22ch] text-right font-sans text-body-sm text-ink-muted transition-colors duration-[var(--dur-quick)] ease-out',
                 'group-hover:text-paper/75 group-focus-visible:text-paper/75',
               )}
             >
@@ -242,7 +258,7 @@ function NavDrawerLink({ link, current }: { link: NavLinkItem; current: boolean 
             </span>
           ) : null}
           <Icon
-            className="-translate-x-1 self-center text-body text-paper opacity-0 transition-[opacity,transform] duration-[var(--dur-quick)] ease-out group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"
+            className="nav-drawer-arrow -translate-x-1 self-center text-body text-paper opacity-0 transition-[opacity,transform] duration-[var(--dur-quick)] ease-out group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"
             name={link.external ? 'arrow-up-right' : 'arrow-right'}
           />
         </span>
